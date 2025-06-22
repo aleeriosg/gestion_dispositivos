@@ -1,0 +1,187 @@
+/*---------------CODIGO CSS PARA EL HEADER--------------*/
+
+/* --- Estilos para la Barra de Navegación (Header) --- */
+header {
+    background-color: #2c3e50; /* Un azul oscuro corporativo */
+    color: #ecf0f1;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky; /* Fija el header al hacer scroll */
+    top: 0;
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Espacia el logo y el menú */
+    align-items: center;
+}
+
+.navbar-logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.navbar-menu {
+    list-style: none;
+    display: flex; /* Alinea los ítems horizontalmente en escritorio */
+}
+
+.navbar-item {
+    margin-left: 25px;
+}
+
+.navbar-link {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar-link:hover,
+.navbar-link.active { /* Para resaltar la página actual */
+    background-color: #3498db;
+    color: #ffffff;
+}
+
+
+/* --- Estilos para el Menú Hamburguesa (Móvil) --- */
+.navbar-toggle {
+    display: none; /* Oculto en escritorio */
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: #ecf0f1;
+    transition: all 0.3s ease-in-out;
+}
+
+
+/* --- Media Query para Diseño Responsivo (Móvil) --- */
+@media screen and (max-width: 768px) {
+    .navbar-menu {
+        display: none; /* Ocultamos el menú normal en móviles */
+        flex-direction: column; /* Lo apilamos verticalmente */
+        width: 100%;
+        position: absolute;
+        top: 70px; /* Altura del header */
+        left: -100%; /* Lo movemos fuera de la pantalla */
+        background-color: #34495e; /* Un fondo ligeramente diferente */
+        transition: all 0.5s ease;
+    }
+
+    .navbar-menu.active {
+        display: flex;
+        left: 0; /* Lo traemos a la pantalla cuando esté activo */
+    }
+
+    .navbar-item {
+        margin: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar-link {
+        display: block;
+        padding: 20px;
+        width: 100%;
+        border-radius: 0;
+        border-bottom: 1px solid #2c3e50;
+    }
+
+    .navbar-toggle {
+        display: block; /* Mostramos el icono de hamburguesa */
+    }
+
+    /* Animación del icono de hamburguesa a una "X" */
+    .navbar-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .navbar-toggle.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .navbar-toggle.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+
+
+
+/*-----------------CODIGO CSS PARA EL DASHBOARD------------------*/
+
+        .dashboard-header {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .dashboard-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            border-bottom: none;
+        }
+
+        .dashboard-header p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; /* Espacio entre las tarjetas */
+        }
+
+        .dashboard-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #34495e;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .card-description {
+            font-size: 1rem;
+            color: #777;
+            text-align: center;
+            flex-grow: 1; /* Hace que la descripción ocupe el espacio disponible */
+            margin-bottom: 20px;
+        }
+        
+        .card-footer {
+            text-align: center;
+        }

@@ -1,0 +1,7 @@
+Options -MultiViews
+RewriteEngine On
+
+# Redirige peticiones a archivos que no existen a index.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
