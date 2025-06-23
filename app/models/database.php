@@ -2,7 +2,7 @@
 
 
 function conectarDB() : mysqli{
-    $db = new mysqli('localhost', 'root', '', 'gestion_dispositios');
+    $db = new mysqli('localhost', 'root', '', 'gestion_dispositivos');
 
     if(!$db){
         echo "Error: no se pudo conectar a MySQL";

@@ -14,7 +14,7 @@
                     <p class="card-description">Consulta, filtra y busca en el inventario completo de equipos de la empresa.</p>
                 </div>
                 <div class="card-footer">
-                    <a href="/dispositivos" class="btn btn-primary">Ir al Inventario</a>
+                    <a href="<?php echo BASE_URL; ?>dispositivos" class="btn btn-primary">Ir al Inventario</a>
                 </div>
             </div>
 
@@ -26,7 +26,7 @@
                     <p class="card-description">Registra rápidamente un cambio de tóner para cualquier impresora del sistema.</p>
                 </div>
                 <div class="card-footer">
-                    <a href="cambio_toner.html" class="btn btn-success">Registrar Cambio</a>
+                    <a href="<?php echo BASE_URL; ?>cambio-toner" class="btn btn-success">Registrar Cambio</a>
                 </div>
             </div>
 
@@ -38,7 +38,7 @@
                     <p class="card-description">Da de alta un nuevo dispositivo, ya sea una PC, laptop, impresora u otro equipo.</p>
                 </div>
                 <div class="card-footer">
-                    <a href="crear_dispositivo.html" class="btn btn-primary">Añadir Ahora</a>
+                    <a href="<?php echo BASE_URL; ?>dispositivos/crear" class="btn btn-primary">Añadir Ahora</a>
                 </div>
             </div>
 

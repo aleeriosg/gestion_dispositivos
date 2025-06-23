@@ -1,5 +1,7 @@
 <?php
 
+require_once '../app/config/config.php';
+
 // Incluimos el archivo de conexión a la base de datos una sola vez
 require_once '../app/models/database.php';
 
@@ -18,29 +20,29 @@ class DispositivoController {
         $tipo_actual = filter_input(INPUT_GET, 'tipo', FILTER_VALIDATE_INT);
 
         // --- CONSTRUCCIÓN DE LA CONSULTA SQL ---
-        $query = "SELECT d.id, d.nombre_dispositivo, d.numero_serie, d.estado, dep.nombre AS departamento, td.nombre AS tipo 
-                  FROM dispositivos d 
-                  JOIN departamentos dep ON d.id_departamento = dep.id 
-                  JOIN tipos_dispositivo td ON d.id_tipo = td.id";
+        $query = "SELECT e.idEquipo, e.NombreEquipo, e.SerialEquipo, dep.NombreDpto AS departamento, te.NombreTipo AS tipo 
+                  FROM equipos e 
+                  JOIN departamentos dep ON e.idDepartamento = dep.idDpto
+                  JOIN tiposequipos te ON e.idTipo = te.idTipo";
 
         $where_clauses = [];
         $params = [];
         $types = '';
 
         if ($busqueda_actual) {
-            $where_clauses[] = "(d.nombre_dispositivo LIKE ? OR d.numero_serie LIKE ?)";
+            $where_clauses[] = "(e.NombreEquipo LIKE ? OR e.SerialEquipo LIKE ?)";
             $param_busqueda = "%" . $busqueda_actual . "%";
             $params[] = &$param_busqueda; // El & es importante para bind_param
             $params[] = &$param_busqueda;
             $types .= 'ss';
         }
         if ($depto_actual) {
-            $where_clauses[] = "d.id_departamento = ?";
+            $where_clauses[] = "e.idDepartamento = ?";
             $params[] = &$depto_actual;
             $types .= 'i';
         }
         if ($tipo_actual) {
-            $where_clauses[] = "d.id_tipo = ?";
+            $where_clauses[] = "e.idTipo = ?";
             $params[] = &$tipo_actual;
             $types .= 'i';
         }
@@ -49,7 +51,7 @@ class DispositivoController {
             $query .= " WHERE " . implode(' AND ', $where_clauses);
         }
         
-        $query .= " ORDER BY d.nombre_dispositivo ASC";
+        $query .= " ORDER BY e.NombreEquipo ASC";
 
         // --- EJECUCIÓN SEGURA DE LA CONSULTA ---
         $stmt = $db->prepare($query);
@@ -63,8 +65,8 @@ class DispositivoController {
         $resultado_dispositivos = $stmt->get_result();
 
         // --- OBTENER DATOS PARA LOS SELECTORES DEL FILTRO ---
-        $deptos = $db->query("SELECT id, nombre FROM departamentos ORDER BY nombre");
-        $tipos = $db->query("SELECT id, nombre FROM tipos_dispositivo ORDER BY nombre");
+        $deptos = $db->query("SELECT idDpto, NombreDpto FROM departamentos ORDER BY NombreDpto");
+        $tipos = $db->query("SELECT idTipo, NombreTipo FROM tiposequipos ORDER BY NombreTipo");
 
         // --- RENDERIZAR LA PÁGINA COMPLETA ---
         require_once '../app/views/layouts/header.php';
@@ -102,14 +104,14 @@ class DispositivoController {
 
             // Si no hay errores, procedemos a insertar
             if (empty($errores)) {
-                $stmt = $db->prepare("INSERT INTO dispositivos (nombre_dispositivo, numero_serie, id_tipo, id_departamento, toner_compatible, estado) VALUES (?, ?, ?, ?, ?, 'En uso')");
-                $stmt->bind_param("ssiis", $nombre, $serie, $id_tipo, $id_departamento, $toner);
+                $stmt = $db->prepare("INSERT INTO equipos (nombreEquipo, SerialEquipo, idTipo, idDepartamento) VALUES (?, ?, ?, ?)");
+                $stmt->bind_param("ssiis", $nombre, $serie, $id_tipo, $id_departamento);
                 
                 $resultado = $stmt->execute();
                 
                 if ($resultado) {
                     // Redirigir a la lista de dispositivos para evitar reenvío de formulario
-                    header('Location: /dispositivos');
+                    header('Location: ' . BASE_URL . 'dispositivos');
                     exit;
                 } else {
                     $mensaje = "Error al guardar el dispositivo en la base de datos.";
@@ -122,8 +124,8 @@ class DispositivoController {
         }
         
         // --- OBTENER DATOS PARA LOS SELECTORES DEL FORMULARIO ---
-        $deptos = $db->query("SELECT id, nombre FROM departamentos ORDER BY nombre");
-        $tipos = $db->query("SELECT id, nombre FROM tipos_dispositivo ORDER BY nombre");
+        $deptos = $db->query("SELECT idDpto, NombreDpto FROM departamentos ORDER BY NombreDpto");
+        $tipos = $db->query("SELECT idTipo, NombreTipo FROM tiposequipos ORDER BY NombreTipo");
 
         // --- RENDERIZAR LA PÁGINA DEL FORMULARIO ---
         require_once '../app/views/layouts/header.php';
@@ -137,7 +139,7 @@ class DispositivoController {
      * Muestra y procesa el formulario de cambio de tóner.
      * Se accede a través de la URL: /cambio-toner
      */
-    public function cambioToner() {
+  /*  public function cambioToner() {
         $db = conectarDB();
         $mensaje = '';
 
@@ -174,5 +176,5 @@ class DispositivoController {
         require_once '../app/views/layouts/footer.php';
         
         $db->close();
-    }
+    }*/
 }

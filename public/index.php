@@ -1,38 +1,50 @@
 <?php
-// Carga los controladores que vamos a necesitar. A medida que crezcan,
-// se puede usar un "autoloader" para hacer esto automáticamente.
-require_once '../app/controllers/DispositivoController.php';
-require_once '../app/controllers/PaginasController.php'; // Un nuevo controlador para páginas estáticas
+// Incluir configuración global primero
+require_once '../app/config/config.php';
 
-// Obtenemos la URL solicitada, ej: "dispositivos", "dispositivos/crear"
-// La limpiamos de caracteres extraños.
-$url = filter_var($_GET['url'] ?? '/', FILTER_SANITIZE_URL);
-$url_parts = explode('/', $url);
+require_once '../app/controllers/DispositivoController.php';
+require_once '../app/controllers/PaginasController.php';
+
+// 1. Obtener la URL y limpiarla
+$url_raw = $_GET['url'] ?? '/';
+
+// 2. Parseo robusto de la URL
+// trim() quita las barras '/' del principio y del final
+// filter_var() limpia caracteres inseguros
+// explode() la divide en partes
+$url_parts = explode('/', filter_var(trim($url_raw, '/'), FILTER_SANITIZE_URL));
+
+// Si la URL estaba vacía o era solo '/', $url_parts[0] estará vacío.
+// Lo estandarizamos a 'dashboard' para que sea más claro.
+$route = $url_parts[0] === '' ? 'dashboard' : $url_parts[0];
 
 // Instanciamos los controladores
 $paginasController = new PaginasController();
 $dispositivoController = new DispositivoController();
 
-// Decidimos qué método llamar basado en la URL
-// Este es nuestro sistema de enrutamiento (routing)
-switch ($url_parts[0]) {
-    case '':
+// 3. Enrutamiento basado en la ruta principal
+switch ($route) {
     case 'dashboard':
         $paginasController->dashboard();
         break;
 
     case 'dispositivos':
+        // Verificamos si existe una segunda parte en la URL (ej: /dispositivos/crear)
         if (isset($url_parts[1])) {
             switch ($url_parts[1]) {
                 case 'crear':
                     $dispositivoController->crear();
                     break;
-                // Aquí irían más rutas como /dispositivos/editar/{id}
+                // case 'editar':
+                //     // Aquí capturaríamos el ID de la tercera parte: $id = $url_parts[2] ?? null;
+                //     // $dispositivoController->editar($id);
+                //     break;
                 default:
                     $paginasController->error404();
                     break;
             }
         } else {
+            // Si solo es /dispositivos, llamamos al método index
             $dispositivoController->index();
         }
         break;

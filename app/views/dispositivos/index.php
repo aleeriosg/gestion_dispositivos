@@ -1,7 +1,7 @@
 <!-- Este archivo solo contiene el HTML para la sección de filtros y la tabla -->
 
 <div class="card">
-    <form method="GET" action="/dispositivos">
+    <form method="GET" action="<?php echo BASE_URL; ?>dispositivos">
         <h1>Gestión de Dispositivos</h1>
         <div class="form-group">
             <label for="busqueda">Buscar por nombre o número de serial</label>
@@ -12,8 +12,8 @@
             <select id="departamento" name="departamento" class="form-control">
                 <option value="">-- Todos --</option>
                 <?php while($depto = $deptos->fetch_assoc()): ?>
-                    <option value="<?php echo $depto['id']; ?>" <?php echo ($depto_actual == $depto['id']) ? 'selected' : ''; ?>>
-                        <?php echo htmlspecialchars($depto['nombre']); ?>
+                    <option value="<?php echo $depto['idDpto']; ?>" <?php echo ($depto_actual == $depto['idDpto']) ? 'selected' : ''; ?>>
+                        <?php echo htmlspecialchars($depto['NombreDpto']); ?>
                     </option>
                 <?php endwhile; ?>
             </select>
@@ -23,14 +23,14 @@
             <select id="tipo" name="tipo" class="form-control">
                 <option value="">-- Todos --</option>
                 <?php while($tipo_item = $tipos->fetch_assoc()): ?>
-                    <option value="<?php echo $tipo_item['id']; ?>" <?php echo ($tipo_actual == $tipo_item['id']) ? 'selected' : ''; ?>>
-                        <?php echo htmlspecialchars($tipo_item['nombre']); ?>
+                    <option value="<?php echo $tipo_item['idTipo']; ?>" <?php echo ($tipo_actual == $tipo_item['idTipo']) ? 'selected' : ''; ?>>
+                        <?php echo htmlspecialchars($tipo_item['NombreTipo']); ?>
                     </option>
                 <?php endwhile; ?>
             </select>
         </div>
         <button type="submit" class="btn btn-primary">Filtrar</button>
-        <a href="dispositivos.php" class="btn btn-secondary">Limpiar Filtros</a>
+        <a href="<?php echo BASE_URL; ?>dispositivos" class="btn btn-secondary">Limpiar Filtros</a>
     </form>
 </div>
 
@@ -41,7 +41,6 @@
             <th>N° Serial</th>
             <th>Tipo</th>
             <th>Departamento</th>
-            <th>Estado</th>
             <th>Acciones</th>
         </tr>
     </thead>
@@ -49,13 +48,13 @@
         <?php if ($resultado_dispositivos->num_rows > 0): ?>
             <?php while ($dispositivo = $resultado_dispositivos->fetch_assoc()): ?>
             <tr>
-                <td><?php echo htmlspecialchars($dispositivo['nombre_dispositivo']); ?></td>
-                <td><?php echo htmlspecialchars($dispositivo['numero_serie']); ?></td>
+                <td><?php echo htmlspecialchars($dispositivo['NombreEquipo']); ?></td>
+                <td><?php echo htmlspecialchars($dispositivo['SerialEquipo']); ?></td>
                 <td><?php echo htmlspecialchars($dispositivo['tipo']); ?></td>
                 <td><?php echo htmlspecialchars($dispositivo['departamento']); ?></td>
-                <td>
-                    <!-- Ejemplo de cómo mostrar un badge de color según el estado -->
-                    <?php 
+                <!--<td>
+                     Ejemplo de cómo mostrar un badge de color según el estado 
+                    /* <?php 
                         $estado = htmlspecialchars($dispositivo['estado']);
                         $clase_badge = 'badge-success'; // Por defecto
                         if ($estado === 'En mantenimiento') {
@@ -63,9 +62,11 @@
                         } elseif ($estado === 'De baja') {
                             $clase_badge = 'badge-danger';
                         }
-                    ?>
+                    ?>*/
                     <span class="badge <?php echo $clase_badge; ?>"><?php echo $estado; ?></span>
-                </td>
+                </td>-->
+
+                        
                 <td class="action-links">
                     <!-- Enlaces a futuras funcionalidades -->
                     <a href="#">Editar</a> 
