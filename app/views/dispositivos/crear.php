@@ -5,63 +5,68 @@
     - $mensaje (opcional): Un mensaje de error o éxito.
     - $errores (opcional): Un array con los errores de validación.
 -->
+<div class="contenedor">
+    <div class="card">
+        <form method="POST" action="<?php echo BASE_URL; ?>dispositivos/crear">
+            <h1>Añadir Nuevo Dispositivo</h1>
 
-<div class="card">
-    <form method="POST" action="<?php echo BASE_URL; ?>dispositivos/crear">
-        <h1>Añadir Nuevo Dispositivo</h1>
+            <?php if (!empty($mensaje)): ?>
+                <div class="alert alert-danger"><?php echo $mensaje; ?></div>
+            <?php endif; ?>
+            
+            <?php if (!empty($errores)): ?>
+                <div class="error-list">
+                    <ul>
+                        <?php foreach ($errores as $error): ?>
+                            <li><?php echo htmlspecialchars($error); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
 
-        <?php if (!empty($mensaje)): ?>
-            <div class="alert alert-danger"><?php echo $mensaje; ?></div>
-        <?php endif; ?>
-        
-        <?php if (!empty($errores)): ?>
-            <div class="error-list">
-                <ul>
-                    <?php foreach ($errores as $error): ?>
-                        <li><?php echo htmlspecialchars($error); ?></li>
-                    <?php endforeach; ?>
-                </ul>
+            <div class="form-group">
+                <label for="NombreEquipo">Nombre o Etiqueta del Dispositivo</label>
+                <input type="text" id="NombreEquipo" name="NombreEquipo" class="form-control" required placeholder="Ej: PC-CONT-02">
             </div>
-        <?php endif; ?>
+            
+            <div class="form-group">
+                <label for="SerialEquipo">Número de Serie</label>
+                <input type="text" id="SerialEquipo" name="SerialEquipo" class="form-control" placeholder="Opcional pero recomendado">
+            </div>
 
-        <div class="form-group">
-            <label for="NombreEquipo">Nombre o Etiqueta del Dispositivo</label>
-            <input type="text" id="NombreEquipo" name="nombreEquipo" class="form-control" required placeholder="Ej: PC-CONT-02">
-        </div>
-        
-        <div class="form-group">
-            <label for="SerialEquipo">Número de Serie</label>
-            <input type="text" id="SerialEquipo" name="SerialEquipo" class="form-control" placeholder="Opcional pero recomendado">
-        </div>
+            <div class="form-group-medio">
+                <div class="half-width">
+                    <label for="idTipo">Tipo de Dispositivo</label>
+                    <select id="idTipo" name="idTipo" class="form-control" required>
+                        <option value="">-- Seleccione un tipo --</option>
+                        <?php while($tipo = $tipos->fetch_assoc()): ?>
+                            <option value="<?php echo $tipo['idTipo']; ?>"><?php echo htmlspecialchars($tipo['NombreTipo']); ?></option>
+                        <?php endwhile; ?>
+                    </select>
+                </div>
+                
+                <div class="half-width">
+                    <label for="idDpto">Departamento</label>
+                    <select id="idDpto" name="idDpto" class="form-control" required>
+                        <option value="">-- Seleccione un departamento --</option>
+                        <?php while($depto = $deptos->fetch_assoc()): ?>
+                            <option value="<?php echo $depto['idDpto']; ?>"><?php echo htmlspecialchars($depto['NombreDpto']); ?></option>
+                        <?php endwhile; ?>
+                    </select>
+                </div>
+            </div>
 
-        <div class="form-group">
-            <label for="idTipo">Tipo de Dispositivo</label>
-            <select id="idTipo" name="idTipo" class="form-control" required>
-                <option value="">-- Seleccione un tipo --</option>
-                <?php while($tipo = $tipos->fetch_assoc()): ?>
-                    <option value="<?php echo $tipo['idTipo']; ?>"><?php echo htmlspecialchars($tipo['NombreTipo']); ?></option>
-                <?php endwhile; ?>
-            </select>
-        </div>
-        
-        <div class="form-group">
-            <label for="idDpto">Departamento de Ubicación</label>
-            <select id="idDpto" name="idDpto" class="form-control" required>
-                <option value="">-- Seleccione un departamento --</option>
-                <?php while($depto = $deptos->fetch_assoc()): ?>
-                    <option value="<?php echo $depto['idDpto']; ?>"><?php echo htmlspecialchars($depto['NombreDpto']); ?></option>
-                <?php endwhile; ?>
-            </select>
-        </div>
+            <div class="form-group">
+                <label for="toner_compatible">Tóner Compatible (solo si es impresora) *Actualmente fuera de servicio*</label>
+                <input type="text" id="toner_compatible" name="toner_compatible" class="form-control" placeholder="Ej: HP 105A">
+            </div>
 
-        <div class="form-group">
-            <label for="toner_compatible">Tóner Compatible (solo si es impresora)</label>
-            <input type="text" id="toner_compatible" name="toner_compatible" class="form-control" placeholder="Ej: HP 105A">
-        </div>
-
-        <button type="submit" class="btn btn-primary">Guardar Dispositivo</button>
-        <a href="<?php echo BASE_URL; ?>dispositivos" class="btn btn-secondary">Cancelar</a>
-    </form>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Guardar Dispositivo</button>
+                <a href="<?php echo BASE_URL; ?>dispositivos" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
 </div>
 
 <!-- Estilos opcionales para los mensajes de error -->

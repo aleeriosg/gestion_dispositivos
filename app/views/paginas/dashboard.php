@@ -1,4 +1,5 @@
-    
+    <div class="contenedor">
+
         <div class="dashboard-header">
             <h1>Bienvenido al Sistema de Gestión</h1>
             <p>Selecciona una de las siguientes opciones para comenzar.</p>
@@ -35,7 +36,7 @@
                 <div>
                     <div class="card-icon">➕</div>
                     <h2 class="card-title">Añadir Nuevo Equipo</h2>
-                    <p class="card-description">Da de alta un nuevo dispositivo, ya sea una PC, laptop, impresora u otro equipo.</p>
+                    <p class="card-description">Registra un nuevo dispositivo en un departamento, ya sea una PC, laptop, impresora u otro equipo.</p>
                 </div>
                 <div class="card-footer">
                     <a href="<?php echo BASE_URL; ?>dispositivos/crear" class="btn btn-primary">Añadir Ahora</a>
@@ -55,5 +56,6 @@
             </div>
             
         </div>
+    </div>
         
 

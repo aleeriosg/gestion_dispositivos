@@ -11,37 +11,85 @@ require_once __DIR__ . '/../../config/config.php';
     <title>Gestión de Dispositivos</title>
     <!-- Enlazamos nuestro archivo de estilos personalizado -->
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <nav class="navbar">
-                <a href="index.php" class="navbar-logo">
-                    Gestor de Equipos
-                </a>
-                <ul class="navbar-menu">
-                    <li class="navbar-item">
-                        <a href="<?php echo BASE_URL; ?>dispositivos" class="navbar-link">Dispositivos</a>
-                    </li>
-                    <li class="navbar-item">
-                        <a href="<?php echo BASE_URL; ?>cambio-toner" class="navbar-link">Cambio de Tóner</a>
-                    </li>
-                    <li class="navbar-item">
-                        <a href="<?php echo BASE_URL; ?>dispositivos/crear" class="navbar-link">Añadir Dispositivo</a>
-                    </li>
-                    <li class="navbar-item">
-                        <a href="" class="navbar-link">Reportes</a>
+
+
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">D</div>
+                <div class="logo-text">
+                    <span class="logo-title">DynaInv</span>
+                    <span class="logo-subtitle">Sistema de Gestión</span>
+                </div>
+            </div>
+        </div>
+
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <h3 class="nav-section-title">Principal</h3>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="<?php echo BASE_URL; ?>index.php" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span class="text">Inicio</span>
+                        </a>
                     </li>
                 </ul>
-                <!-- Opcional: Menú hamburguesa para móviles -->
-                <div class="navbar-toggle" id="mobile-menu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
-            </nav>
-        </div>
-    </header>
+            </div>
+
+
+            <div class="nav-section">
+                <h3 class="nav-section-title">Dispositivos</h3>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="<?php echo BASE_URL; ?>dispositivos" class="nav-link">
+                            <i class="fas fa-laptop"></i>
+                            <span class="text">Dispositivos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="<?php echo BASE_URL; ?>dispositivos/crear" class="nav-link">
+                            <i class="fas fa-plus"></i>
+                            <span class="text">Añadir Dispositivo</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+
+            <div class="nav-section">
+                <h3 class="nav-section-title">Acciones</h3>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="<?php echo BASE_URL; ?>cambio-toner" class="nav-link">
+                            <i class="fas fa-print"></i>
+                            <span class="text">Cambio de Toner</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span class="text">Reportes</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+
+            <!-- Opcional: Menú hamburguesa para móviles -->
+            <div class="navbar-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </aside>
+
 
     <main class="container">
         <!-- El contenido principal de cada página irá aquí -->

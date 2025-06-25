@@ -1,14 +1,14 @@
 <?php
-// Incluir configuración global primero
+// Incluir configuración global
 require_once '../app/config/config.php';
 
 require_once '../app/controllers/DispositivoController.php';
 require_once '../app/controllers/PaginasController.php';
 
-// 1. Obtener la URL y limpiarla
+// Obtener la URL y limpiarla
 $url_raw = $_GET['url'] ?? '/';
 
-// 2. Parseo robusto de la URL
+// Parseo robusto de la URL
 // trim() quita las barras '/' del principio y del final
 // filter_var() limpia caracteres inseguros
 // explode() la divide en partes
@@ -18,11 +18,13 @@ $url_parts = explode('/', filter_var(trim($url_raw, '/'), FILTER_SANITIZE_URL));
 // Lo estandarizamos a 'dashboard' para que sea más claro.
 $route = $url_parts[0] === '' ? 'dashboard' : $url_parts[0];
 
+
+
 // Instanciamos los controladores
 $paginasController = new PaginasController();
 $dispositivoController = new DispositivoController();
 
-// 3. Enrutamiento basado en la ruta principal
+// Enrutamiento basado en la ruta principal
 switch ($route) {
     case 'dashboard':
         $paginasController->dashboard();
@@ -48,12 +50,19 @@ switch ($route) {
             $dispositivoController->index();
         }
         break;
+
+
         
     case 'cambio-toner':
-        $dispositivoController->cambioToner();
-        break;
+        if (isset($url_parts[1]) && $url_parts[1] === 'crear') {
+            // URL: /cambio-toner/crear -> Llama al método del formulario
+            $dispositivoController->cambioTonerCrear();
+        } else {
+            // URL: /cambio-toner -> Llama al método del historial
+            $dispositivoController->cambioTonerIndex();
+        }
+    break;
 
-    // Puedes añadir más casos para 'reportes', 'departamentos', etc.
 
     default:
         $paginasController->error404();

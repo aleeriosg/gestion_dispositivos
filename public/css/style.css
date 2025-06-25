@@ -1,116 +1,185 @@
-/*---------------CODIGO CSS PARA EL HEADER--------------*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
-/* --- Estilos para la Barra de Navegación (Header) --- */
-header {
-    background-color: #2c3e50; /* Un azul oscuro corporativo */
-    color: #ecf0f1;
-    padding: 15px 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    position: sticky; /* Fija el header al hacer scroll */
-    top: 0;
-    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+/*--------------------- GENERAL ------------------------*/
+
+:root{
+    --background-primary: #F3F3F3;
+    --sidebar: #97abbe;
+    --background-sidebar: #D5DFE6;
+    --font-sidebar: #1c2936;
+    --titles: #346785;
+    --button-hover: #5e82a5;
+    --success-alert: #BCE8C3;
+    --success-text: #15952b;
+    --danger-alert: #ff9a9f;
+    --danger-text: #991d23;
 }
 
-.navbar {
-    display: flex;
-    justify-content: space-between; /* Espacia el logo y el menú */
-    align-items: center;
+html{
+    font-size: 62.5%;
+    font-family: "Poppins", serif;
+    overflow-x: hidden;
 }
 
-.navbar-logo {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #ffffff;
+body{
+    background-color: var(--background-primary);
+    overflow: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
     text-decoration: none;
 }
 
-.navbar-menu {
+li {
     list-style: none;
-    display: flex; /* Alinea los ítems horizontalmente en escritorio */
 }
 
-.navbar-item {
-    margin-left: 25px;
+.container{
+    max-width: 120rem;
+    margin: 0 auto;
+    margin-left: 28rem;
 }
 
-.navbar-link {
-    color: #ecf0f1;
-    text-decoration: none;
+.contenedor{
+    flex: 1;
+    background-color: var(--background-color);
+    padding: 5rem 2rem;
+}
+
+
+
+/*------------------------ ESTILO PARA EL SIDEBAR --------------------*/
+
+.sidebar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 25rem;
+    height: 100vh;
+    background: var(--background-sidebar);
+    color: var(--titles);
+    border-right: 1px solid var(--sidebar);
+    display: flex;
+    flex-direction: column;
+    font-family: "Poppins", serif;
+    overflow-x: hidden;
+}
+
+.sidebar-header{
+    padding: 2rem;
+    border-bottom: 1px solid var(--button-hover);
+}
+
+.sidebar-logo{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.logo-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    background-color: var(--background-primary);
+    color: var(--font-sidebar);
+    font-weight: bold;
+}
+
+.logo-text{
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    font-size: 1.6rem;
+}
+
+.logo-title{
+    font-weight: 600;
+}
+
+.logo-subtitle{
+    font-size: 1.2rem;
+    color: var(--font-sidebar);
+}
+
+.sidebar-nav{
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.nav-section{
+    margin-bottom: 3rem;
+}
+
+.nav-section-title{
     font-size: 1rem;
-    padding: 8px 12px;
-    border-radius: 5px;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: var(--titles);
+    margin-bottom: 0.5rem;
 }
 
-.navbar-link:hover,
-.navbar-link.active { /* Para resaltar la página actual */
-    background-color: #3498db;
-    color: #ffffff;
+.nav-menu{
+    list-style: none;
+}
+
+.nav-item{
+    margin-bottom: 0.25rem;
+}
+
+.nav-link{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.80rem;
+    border-radius: 0.5rem;
+    color: var(--titles);
+    text-decoration: none;
+    font-size: 1.4rem;
+    transition: background-color 0.2s;
+}
+
+.text{
+    color: var(--titles);
+}
+
+.nav-link:hover{
+    background-color: var(--button-hover);
+    color: var(--background-primary);
+}
+
+.nav-link:hover .text{
+    color: var(--background-primary);
+}
+
+.nav-link:hover i{
+ color: var(--background-primary);   
 }
 
 
-/* --- Estilos para el Menú Hamburguesa (Móvil) --- */
-.navbar-toggle {
-    display: none; /* Oculto en escritorio */
-    cursor: pointer;
+
+.nav-link i{
+    width: 2rem;
+    align-items: center;
+    color: var(--titles);
 }
 
-.bar {
-    display: block;
-    width: 25px;
-    height: 3px;
-    margin: 5px auto;
-    background-color: #ecf0f1;
-    transition: all 0.3s ease-in-out;
-}
-
-
-/* --- Media Query para Diseño Responsivo (Móvil) --- */
-@media screen and (max-width: 768px) {
-    .navbar-menu {
-        display: none; /* Ocultamos el menú normal en móviles */
-        flex-direction: column; /* Lo apilamos verticalmente */
-        width: 100%;
-        position: absolute;
-        top: 70px; /* Altura del header */
-        left: -100%; /* Lo movemos fuera de la pantalla */
-        background-color: #34495e; /* Un fondo ligeramente diferente */
-        transition: all 0.5s ease;
-    }
-
-    .navbar-menu.active {
-        display: flex;
-        left: 0; /* Lo traemos a la pantalla cuando esté activo */
-    }
-
-    .navbar-item {
-        margin: 0;
-        width: 100%;
-        text-align: center;
-    }
-
-    .navbar-link {
-        display: block;
-        padding: 20px;
-        width: 100%;
-        border-radius: 0;
-        border-bottom: 1px solid #2c3e50;
-    }
-
-    .navbar-toggle {
-        display: block; /* Mostramos el icono de hamburguesa */
-    }
-
-    /* Animación del icono de hamburguesa a una "X" */
-    .navbar-toggle.active .bar:nth-child(2) {
-        opacity: 0;
-    }
-    .navbar-toggle.active .bar:nth-child(1) {
-        transform: translateY(8px) rotate(45deg);
-    }
-    .navbar-toggle.active .bar:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg);
-    }
+.nav-item.active .nav-link{
+    background-color: var(--button-hover);
+    color: var(--background-primary);
+    font-weight: 500;
 }
 
 
@@ -118,70 +187,282 @@ header {
 
 /*-----------------CODIGO CSS PARA EL DASHBOARD------------------*/
 
-        .dashboard-header {
-            background-color: #ffffff;
-            border-radius: 8px;
-            padding: 30px;
-            text-align: center;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-        }
+.dashboard-header {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
 
-        .dashboard-header h1 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-size: 2.5rem;
-            border-bottom: none;
-        }
+.dashboard-header h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    border-bottom: none;
+}
 
-        .dashboard-header p {
-            font-size: 1.2rem;
-            color: #555;
-        }
+.dashboard-header p {
+    font-size: 1.2rem;
+    color: #555;
+}
 
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px; /* Espacio entre las tarjetas */
-        }
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px; /* Espacio entre las tarjetas */
+}
 
-        .dashboard-card {
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+.dashboard-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
         
-        .dashboard-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-        }
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
 
-        .card-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            text-align: center;
-        }
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
 
-        .card-title {
-            font-size: 1.5rem;
-            color: #34495e;
-            margin-bottom: 10px;
-            text-align: center;
-        }
+.card-title {
+    font-size: 1.5rem;
+    color: #34495e;
+    margin-bottom: 10px;
+    text-align: center;
+}
 
-        .card-description {
-            font-size: 1rem;
-            color: #777;
-            text-align: center;
-            flex-grow: 1; /* Hace que la descripción ocupe el espacio disponible */
-            margin-bottom: 20px;
-        }
+.card-description {
+    font-size: 1rem;
+    color: #777;
+    text-align: center;
+    flex-grow: 1; /* Hace que la descripción ocupe el espacio disponible */
+    margin-bottom: 20px;
+}
         
-        .card-footer {
-            text-align: center;
-        }
+.card-footer {
+    text-align: center;
+}
+
+
+/*------------------- ESTILO PARA LA PAGINA DE DISPOSITIVOS ---------------*/
+
+form{
+    border: 1px solid var(--button-hover);
+    border-radius: 1rem;
+    padding: 2rem;
+}
+
+form h1{
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--titles);
+    margin-bottom: 2.5rem;
+}
+
+.form-group{
+    justify-content: space-around;
+    width: 100%;
+}
+
+.form-group-medio{
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.form-group-tres{
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    gap: 1.5rem;
+}
+
+.half-width{
+    width: 50%;
+}
+
+.half-width:first-child{
+    margin-right: 2%;
+}
+
+
+
+.third-width{
+    width: calc(33.3% - 1rem);
+    flex-grow: 1;
+}
+
+.form-group-tres label{
+    font-family: "Poppins", serif;
+    font-size: 1.2rem;
+    color: var(--titles);
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-group label{
+    font-family: "Poppins", serif;
+    font-size: 1.2rem;
+    color: var(--titles);
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-group-medio label{
+    font-family: "Poppins", serif;
+    font-size: 1.2rem;
+    color: var(--titles);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+
+.form-group-tres input, .form-group-tres select{
+    background-color: var(--background-primary);
+    width: 100%;
+    padding: 0.8rem;
+    box-sizing: border-box;
+    border: 1px solid var(--sidebar);
+    border-radius: 0.8rem;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group-medio input, .form-group-medio select{
+    background-color: var(--background-primary);
+    width: 100%;
+    padding: 0.8rem;
+    box-sizing: border-box;
+    border: 1px solid var(--sidebar);
+    border-radius: 0.8rem;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group input, .form-group select{
+    background-color: var(--background-primary);
+    width: 100%;
+    padding: 0.8rem;
+    box-sizing: border-box;
+    border: 1px solid var(--sidebar);
+    border-radius: 0.8rem;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-actions{
+    text-align: center;
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.form-actions button{
+    padding: 0.8rem 1.4rem;
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: "Poppins", serif;
+    transition: all 0.3s ease;
+    min-width: 12rem;
+}
+
+.btn-primary{
+    background-color: var(--button-hover);
+    color: var(--background-primary);
+}
+
+.btn-primary:hover{
+    background-color: var(--titles);
+}
+
+.btn-secondary{
+    background-color: var(--background-primary);
+    color: var(--font-sidebar);
+    border: 1px solid var(--font-sidebar);
+    padding: 0.8rem 1.4rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: "Poppins", serif;
+    min-width: 12rem;
+}
+
+.btn-secondary:hover{
+    background-color: var(--sidebar);
+    border: 1px solid var(--sidebar);
+}
+
+.card-content{
+    padding: 2rem;
+    border: 1px solid var(--button-hover);
+    margin-top: 3rem;
+    border-radius: 1rem;
+
+}
+
+.table-container{
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th{
+    text-align: left;
+    padding: 1rem 1rem;
+    color: var(--font-sidebar);
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 1.4rem;
+    border-bottom: 1px solid var(--button-hover);
+}
+
+.table td{
+    padding: 1rem 1rem;
+    border-bottom: 1px solid var(--button-hover);
+    white-space: nowrap;
+    font-size: 1.4rem;
+    color: var(--font-sidebar);
+    vertical-align: middle;
+}
+
+.table tr:last-child td{
+    border-bottom: none;
+}
+
+.card-header{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+}
+
+.card-header h1{
+    color: var(--titles);
+    font-size: 2.5rem;
+}
