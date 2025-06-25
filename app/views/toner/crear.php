@@ -42,6 +42,7 @@
                 <button type="submit" class="btn btn-primary">Guardar Registro</button>
                 <a href="<?php echo BASE_URL; ?>cambio-toner" class="btn btn-secondary">Cancelar</a>
             </div>
+            
         </form>
     </div>
 </div>

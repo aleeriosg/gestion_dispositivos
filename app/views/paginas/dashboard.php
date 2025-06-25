@@ -31,7 +31,7 @@
                     <p class="card-description">Registra rápidamente un cambio de tóner para cualquier impresora del sistema.</p>
                 </div>
                 <div class="card-footer">
-                    <a href="<?php echo BASE_URL; ?>cambio-toner" class="btn btn-dashboard">Registrar Cambio</a>
+                    <a href="<?php echo BASE_URL; ?>cambio-toner/crear" class="btn btn-dashboard">Registrar Cambio</a>
                 </div>
             </div>
 
