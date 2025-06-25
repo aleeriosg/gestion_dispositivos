@@ -10,10 +10,10 @@
             
             <div class="form-group">
                 <label for="idEquipo">Seleccionar Impresora</label> 
-                <select id="idEquipo" name="idEquipo" class="form-control" required>
+                <select id="selectImpresora" name="idEquipo" class="form-control" required>
                     <option value="">-- Elija una impresora --</option>
                     <?php while($impresora = $impresoras->fetch_assoc()): ?>
-                        <option value="<?php echo $impresora['idEquipo']; ?>">
+                        <option value="<?php echo $impresora['idEquipo']; ?>" data-id-toner="<?php echo $impresora['idTonerCompatible']?? ''; ?>">
                             <?php echo htmlspecialchars($impresora['NombreEquipo']); ?> 
                             - <?php echo htmlspecialchars($impresora['etiqueta_inventario']); ?> - (<?php echo htmlspecialchars($impresora['NombreDpto']); ?>)
                         </option>
@@ -23,7 +23,7 @@
 
             <div class="form-group">
                 <label for="idToner">Seleccionar Modelo de Tóner</label>
-                <select id="idToner" name="idToner" class="form-control" required>
+                <select id="selectToner" name="idToner" class="form-control" required>
                     <option value="">-- Elija un modelo de tóner --</option>
                     <?php while($toner = $toners->fetch_assoc()): ?>
                         <option value="<?php echo $toner['idToner']; ?>">
@@ -45,3 +45,29 @@
         </form>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function(){
+
+        //Obtenemos los elementos select por su ID
+        const selectImpresora = document.getElementById('selectImpresora');
+        const selectToner = document.getElementById('selectToner');
+
+        selectImpresora.addEventListener('change', function() {
+            //Obtenemos la opcion que el usuario ha seleccionado
+            const opcionSeleccionada = this.options[this.selectedIndex];
+
+            //Se lee el valor del atributo personalizado data-id-toner
+            const idTonerCompatible = opcionSeleccionada.dataset.idToner;
+
+            //Si se encuentra un id de toner compatible
+            if (idTonerCompatible){
+                //se usa para establecer el valor del desplegable de toners
+                selectToner.value = idTonerCompatible;
+
+            }else{
+                selectToner.value = "";
+            }
+        });        
+    });
+</script>

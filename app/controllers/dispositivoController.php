@@ -223,12 +223,10 @@ public function cambioTonerIndex() {
     $historial_toner = $stmt->get_result();
     
     // --- OBTENER DATOS PARA LOS SELECTORES DEL FILTRO ---
-    // (Necesitamos la lista de departamentos para el desplegable)
     $deptos = $db->query("SELECT idDpto, NombreDpto FROM departamentos ORDER BY NombreDpto");
     
     // --- RENDERIZAR LA VISTA DEL HISTORIAL ---
     require_once '../app/views/layouts/header.php';
-    // La vista usará las variables: $historial_toner, $deptos, y las variables de los filtros.
     require_once '../app/views/toner/index.php';
     require_once '../app/views/layouts/footer.php';
 
@@ -268,10 +266,11 @@ public function cambioTonerCrear() {
     }
     
     // Obtener datos para los selectores del formulario
-    $query_impresoras = "SELECT e.idEquipo, e.NombreEquipo, e.etiqueta_inventario, d.NombreDpto 
+    $query_impresoras = "SELECT e.idEquipo, e.NombreEquipo, e.etiqueta_inventario, d.NombreDpto, ct.idToner AS idTonerCompatible
                          FROM equipos e
                          JOIN tiposequipos te ON e.idTipo = te.idTipo
-                         JOIN departamentos d ON e.idDepartamento = d.idDpto
+                         JOIN departamentos d ON e.idDepartamento = d.idDpto 
+                         LEFT JOIN compatibilidad_toner ct ON e.idEquipo = ct.idEquipo
                          WHERE te.ReqToner = 1";
     $impresoras = $db->query($query_impresoras);
     
