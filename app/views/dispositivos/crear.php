@@ -25,9 +25,15 @@
             <?php endif; ?>
 
             <div class="form-group">
-                <label for="NombreEquipo">Nombre o Etiqueta del Dispositivo</label>
-                <input type="text" id="NombreEquipo" name="NombreEquipo" class="form-control" required placeholder="Ej: PC-CONT-02">
+                <label for="NombreEquipo">Nombre del Dispositivo (Modelo)</label>
+                <input type="text" id="NombreEquipo" name="NombreEquipo" class="form-control" required placeholder="Ej: CPU HP Pro Desk">
             </div>
+            
+            <div class="form-group">
+                <label for="etiqueta_inventario">Etiqueta del Dispositivo (Apodo)</label>
+                <input type="text" id="etiqueta_inventario" name="etiqueta_inventario" class="form-control" required placeholder="Ej: PC-CONT-02">
+            </div>
+
             
             <div class="form-group">
                 <label for="SerialEquipo">Número de Serie</label>
@@ -57,8 +63,13 @@
             </div>
 
             <div class="form-group">
-                <label for="toner_compatible">Tóner Compatible (solo si es impresora) *Actualmente fuera de servicio*</label>
-                <input type="text" id="toner_compatible" name="toner_compatible" class="form-control" placeholder="Ej: HP 105A">
+                <label for="toner_compatible">Tóner Compatible (solo si es impresora)</label>
+                <select id="toner_compatible" name="toner_compatible" class="form-control">
+                    <option value="">-- Seleccione un modelo de tóner --</option>
+                    <?php while($toner_item = $toners->fetch_assoc()): ?>
+                            <option value="<?php echo $toner_item['idToner']; ?>"><?php echo htmlspecialchars($toner_item['modeloToner']); ?></option>
+                    <?php endwhile; ?>
+                </select>
             </div>
 
             <div class="form-actions">

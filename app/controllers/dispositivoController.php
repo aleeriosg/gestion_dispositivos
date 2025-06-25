@@ -21,7 +21,7 @@ class DispositivoController {
 
         
         // --- CONSTRUCCIÓN DE LA CONSULTA SQL ---
-        $query = "SELECT e.idEquipo, e.NombreEquipo, e.SerialEquipo, dep.NombreDpto AS departamento, te.NombreTipo AS tipo 
+        $query = "SELECT e.idEquipo, e.NombreEquipo, e.etiqueta_inventario, e.SerialEquipo, dep.NombreDpto AS departamento, te.NombreTipo AS tipo 
                   FROM equipos e 
                   JOIN departamentos dep ON e.idDepartamento = dep.idDpto
                   JOIN tiposequipos te ON e.idTipo = te.idTipo";
@@ -31,11 +31,12 @@ class DispositivoController {
         $types = '';
 
         if ($busqueda_actual) {
-            $where_clauses[] = "(e.NombreEquipo LIKE ? OR e.SerialEquipo LIKE ?)";
+            $where_clauses[] = "(e.NombreEquipo LIKE ? OR e.etiqueta_inventario LIKE ? OR e.SerialEquipo LIKE ?)";
             $param_busqueda = "%" . $busqueda_actual . "%";
             $params[] = &$param_busqueda; 
             $params[] = &$param_busqueda;
-            $types .= 'ss';
+            $params[] = &$param_busqueda;
+            $types .= 'sss';
         }
         if ($depto_actual) {
             $where_clauses[] = "e.idDepartamento = ?";
@@ -93,10 +94,11 @@ class DispositivoController {
             
             // Sanitizar y validar datos
             $nombre = $db->real_escape_string($_POST['NombreEquipo'] ?? '');
+            $etiqueta = $db->real_escape_string($_POST['etiqueta_inventario'] ?? '');
             $serie = $db->real_escape_string($_POST['SerialEquipo'] ?? '');
             $id_tipo = filter_input(INPUT_POST, 'idTipo', FILTER_VALIDATE_INT);
             $id_departamento = filter_input(INPUT_POST, 'idDpto', FILTER_VALIDATE_INT);
-            //$toner = $db->real_escape_string($_POST['toner_compatible'] ?? null);
+            $id_toner_seleccionado = filter_input(INPUT_POST, 'toner_compatible', FILTER_VALIDATE_INT);
 
             // Validaciones
             if (!$nombre) $errores[] = "El nombre del dispositivo es obligatorio.";
@@ -105,19 +107,34 @@ class DispositivoController {
 
             // Si no hay errores, procedemos a insertar
             if (empty($errores)) {
-                $stmt = $db->prepare("INSERT INTO equipos (nombreEquipo, SerialEquipo, idTipo, idDepartamento) VALUES (?, ?, ?, ?)");
-                $stmt->bind_param("ssii", $nombre, $serie, $id_tipo, $id_departamento);
+                $stmt_equipo = $db->prepare("INSERT INTO equipos (nombreEquipo, etiqueta_inventario, SerialEquipo, idTipo, idDepartamento) VALUES (?, ?, ?, ?, ?)");
+                $stmt_equipo->bind_param("sssii", $nombre, $etiqueta, $serie, $id_tipo, $id_departamento);
                 
-                $resultado = $stmt->execute();
+                $resultado_equipo = $stmt_equipo->execute();
                 
-                if ($resultado) {
+                if ($resultado_equipo) {
+
+                    // Obtengo el id del equipo recién insertado
+                    $id_nuevo_equipo = $db->insert_id;
+
+                    // Ahora insertamos en la tabla compatibilidad_toner si se seleccionó un toner compatible
+                    if ($id_toner_seleccionado) {
+                        $stmt_toner = $db->prepare("INSERT INTO compatibilidad_toner (idEquipo, idToner) VALUES (?, ?)");
+                        $stmt_toner->bind_param("ii", $id_nuevo_equipo, $id_toner_seleccionado);
+
+                        $stmt_toner->execute();
+                        $stmt_toner->close();
+                    }
                     // Redirigir a la lista de dispositivos para evitar reenvío de formulario
                     header('Location: ' . BASE_URL . 'dispositivos');
                     exit;
+
                 } else {
                     $mensaje = "Error al guardar el dispositivo en la base de datos.";
                 }
-                $stmt->close();
+
+                $stmt_equipo->close();
+
             } else {
                 // Preparamos los errores para mostrarlos en la vista
                 $mensaje = "Por favor, corrige los siguientes errores:";
@@ -127,6 +144,9 @@ class DispositivoController {
         // --- OBTENER DATOS PARA LOS SELECTORES DEL FORMULARIO ---
         $deptos = $db->query("SELECT idDpto, NombreDpto FROM departamentos ORDER BY NombreDpto");
         $tipos = $db->query("SELECT idTipo, NombreTipo FROM tiposequipos ORDER BY NombreTipo");
+        $toners = $db->query("SELECT idToner, modeloToner FROM toner ORDER BY modeloToner");
+
+
 
         // --- RENDERIZAR LA PÁGINA DEL FORMULARIO ---
         require_once '../app/views/layouts/header.php';
@@ -135,8 +155,6 @@ class DispositivoController {
         
         $db->close();
     }
-
-
 
 
 
@@ -218,12 +236,12 @@ public function cambioTonerIndex() {
     $db->close();
 }
 
+
+
 /**
  * Muestra y procesa el formulario para registrar un nuevo cambio de tóner.
  * Se accede a través de la URL: /cambio-toner/crear
  */
-
-
 public function cambioTonerCrear() {
     $db = conectarDB();
     $mensaje = null;
@@ -250,7 +268,7 @@ public function cambioTonerCrear() {
     }
     
     // Obtener datos para los selectores del formulario
-    $query_impresoras = "SELECT e.idEquipo, e.NombreEquipo, d.NombreDpto 
+    $query_impresoras = "SELECT e.idEquipo, e.NombreEquipo, e.etiqueta_inventario, d.NombreDpto 
                          FROM equipos e
                          JOIN tiposequipos te ON e.idTipo = te.idTipo
                          JOIN departamentos d ON e.idDepartamento = d.idDpto

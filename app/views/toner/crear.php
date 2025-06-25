@@ -1,6 +1,4 @@
 <!-- Vista para el formulario de registro de cambio de tóner -->
-
-
 <div class="contenedor">
     <div class="card">
         <form method="POST" action="<?php echo BASE_URL; ?>cambio-toner/crear">
@@ -11,12 +9,13 @@
             <?php endif; ?>
             
             <div class="form-group">
-                <label for="idEquipo">Seleccionar Impresora</label>
+                <label for="idEquipo">Seleccionar Impresora</label> 
                 <select id="idEquipo" name="idEquipo" class="form-control" required>
                     <option value="">-- Elija una impresora --</option>
                     <?php while($impresora = $impresoras->fetch_assoc()): ?>
                         <option value="<?php echo $impresora['idEquipo']; ?>">
-                            <?php echo htmlspecialchars($impresora['NombreEquipo']); ?> (<?php echo htmlspecialchars($impresora['NombreDpto']); ?>)
+                            <?php echo htmlspecialchars($impresora['NombreEquipo']); ?> 
+                            - <?php echo htmlspecialchars($impresora['etiqueta_inventario']); ?> - (<?php echo htmlspecialchars($impresora['NombreDpto']); ?>)
                         </option>
                     <?php endwhile; ?>
                 </select>

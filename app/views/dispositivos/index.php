@@ -44,7 +44,8 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Nombre / Etiqueta</th>
+                        <th>Nombre (Modelo)</th>
+                        <th>Etiqueta (Apodo)</th>
                         <th>N° Serial</th>
                         <th>Tipo</th>
                         <th>Departamento</th>
@@ -56,6 +57,7 @@
                         <?php while ($dispositivo = $resultado_dispositivos->fetch_assoc()): ?>
                         <tr>
                             <td><?php echo htmlspecialchars($dispositivo['NombreEquipo']); ?></td>
+                            <td><?php echo htmlspecialchars($dispositivo['etiqueta_inventario']); ?></td>
                             <td><?php echo htmlspecialchars($dispositivo['SerialEquipo']); ?></td>
                             <td><?php echo htmlspecialchars($dispositivo['tipo']); ?></td>
                             <td><?php echo htmlspecialchars($dispositivo['departamento']); ?></td>
