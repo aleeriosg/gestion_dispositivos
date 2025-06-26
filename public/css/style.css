@@ -278,7 +278,7 @@ li {
 
 /*------------------- ESTILO PARA LA PAGINA DE DISPOSITIVOS ---------------*/
 
-form{
+.formulario{
     border: 1px solid var(--button-hover);
     border-radius: 1rem;
     padding: 2rem;
@@ -290,6 +290,15 @@ form h1{
     margin: 0;
     color: var(--titles);
     margin-bottom: 2.5rem;
+}
+
+h2{
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--titles);
+    margin-bottom: 2rem;
+    text-align: center;
 }
 
 .form-group{
@@ -485,4 +494,104 @@ table{
 .card-header h1{
     color: var(--titles);
     font-size: 2.5rem;
+}
+
+.action-links a{
+    border: 1px solid;
+    border-radius: 1.3rem;
+    padding: 0.3rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.edit{
+    color: var(--button-hover);
+    border-color: var(--button-hover);
+}
+
+.move{
+    color: var(--titles);
+    border-color: var(--titles);
+}
+/*-------------- ESTILOS PARA LA VISTA DE DEPARTAMENTOS ---------------*/
+
+.management-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2.5rem;
+
+}
+
+.card-contenido{
+    padding: 2rem;
+    border: 1px solid var(--button-hover);
+    border-radius: 1rem;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Opcional: para evitar que el hover afecte el comportamiento */
+.dropdown:hover .dropdown-content {
+    display: none; /* Anula el hover */
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+.btn-icon { 
+    background: none;
+    border: none;
+    color: var(--font-sidebar);
+    padding: 0.5rem;
+    cursor: pointer;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-gray);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  min-width: 16rem; 
+  z-index: 1; 
+  border-radius: 0.5rem;
+  bottom: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.dropdown-content.bottom {
+  bottom: auto;
+  top: 100%;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.dropdown-content button {
+  border: none;
+  background: none;
+  color: var(--danger-text);
+  padding: 1.2rem 1.6rem;
+  text-decoration: none;
+  display: block;
+  font-size: 1.4rem;
+  transition: background-color 0.3s;
+}
+
+.dropdown-content a:hover {
+  background-color: var(--button-gray);
+}
+
+.dropdown-content a.danger {
+  color: var(--danger-color);
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
 }

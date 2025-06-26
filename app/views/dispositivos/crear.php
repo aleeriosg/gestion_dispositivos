@@ -7,7 +7,7 @@
 -->
 <div class="contenedor">
     <div class="card">
-        <form method="POST" action="<?php echo BASE_URL; ?>dispositivos/crear">
+        <form method="POST" action="<?php echo BASE_URL; ?>dispositivos/crear" class="formulario">
             <h1>Añadir Nuevo Dispositivo</h1>
 
             <?php if (!empty($mensaje)): ?>

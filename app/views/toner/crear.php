@@ -1,7 +1,7 @@
 <!-- Vista para el formulario de registro de cambio de tóner -->
 <div class="contenedor">
     <div class="card">
-        <form method="POST" action="<?php echo BASE_URL; ?>cambio-toner/crear">
+        <form method="POST" action="<?php echo BASE_URL; ?>cambio-toner/crear" class="formulario">
             <h1>Registrar Cambio de Tóner</h1>
 
             <?php if (!empty($mensaje)): ?>

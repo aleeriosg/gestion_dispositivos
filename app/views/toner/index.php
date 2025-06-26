@@ -7,7 +7,7 @@
         </div>
 
         <!-- FILTROS -->
-        <form method="GET" action="<?php echo BASE_URL; ?>cambio-toner">
+        <form method="GET" action="<?php echo BASE_URL; ?>cambio-toner" class="formulario">
             <div class="form-group-medio">
                 <div class="half-width">
                     <label for="busqueda">Buscar por Equipo</label>

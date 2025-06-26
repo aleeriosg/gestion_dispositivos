@@ -59,7 +59,7 @@ require_once __DIR__ . '/../../config/config.php';
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="<?php echo BASE_URL; ?>dispositivos/crear" class="nav-link">
+                        <a href="<?php echo BASE_URL; ?>dispositivos/tipos" class="nav-link">
                             <i class="fas fa-bars"></i>
                             <span class="text">Tipo Dispositivos</span>
                         </a>
@@ -78,7 +78,13 @@ require_once __DIR__ . '/../../config/config.php';
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="<?php echo BASE_URL; ?>cambio-toner" class="nav-link">
+                        <a href="<?php echo BASE_URL; ?>toner" class="nav-link">
+                            <i class="fas fa-print"></i>
+                            <span class="text">Nuevo Tóner</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="<?php echo BASE_URL; ?>departamentos" class="nav-link">
                             <i class="fas fa-building"></i>
                             <span class="text">Añadir departamento</span>
                         </a>

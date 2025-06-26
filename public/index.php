@@ -1,14 +1,13 @@
 <?php
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
 // Incluir configuración global
 require_once '../app/config/config.php';
 
 require_once '../app/controllers/DispositivoController.php';
 require_once '../app/controllers/PaginasController.php';
+require_once '../app/controllers/DepartamentoController.php';
+require_once '../app/controllers/TonerController.php';
+
 
 // Obtener la URL y limpiarla
 $url_raw = $_GET['url'] ?? '/';
@@ -28,12 +27,13 @@ $route = $url_parts[0] === '' ? 'dashboard' : $url_parts[0];
 // Instanciamos los controladores
 $paginasController = new PaginasController();
 $dispositivoController = new DispositivoController();
+$departamentoController = new DepartamentoController();
 
 // Enrutamiento basado en la ruta principal
 switch ($route) {
     case 'dashboard':
         $paginasController->dashboard();
-        break;
+    break;
 
     case 'dispositivos':
         // Verificamos si existe una segunda parte en la URL (ej: /dispositivos/crear)
@@ -54,9 +54,7 @@ switch ($route) {
             // Si solo es /dispositivos, llamamos al método index
             $dispositivoController->index();
         }
-        break;
-
-
+    break;
         
     case 'cambio-toner':
         if (isset($url_parts[1]) && $url_parts[1] === 'crear') {
@@ -68,8 +66,19 @@ switch ($route) {
         }
     break;
 
+    case 'departamentos':
+        $departamentoController->index();
+    break;
+
+        /*
+    case 'toners':
+        $tonerController->index();
+    break;
+        */
 
     default:
         $paginasController->error404();
-        break;
+    break;
+
+    
 }
