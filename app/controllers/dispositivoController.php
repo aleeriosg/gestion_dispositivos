@@ -21,10 +21,11 @@ class DispositivoController {
 
         
         // --- CONSTRUCCIÓN DE LA CONSULTA SQL ---
-        $query = "SELECT e.idEquipo, e.NombreEquipo, e.etiqueta_inventario, e.SerialEquipo, dep.NombreDpto AS departamento, te.NombreTipo AS tipo 
+        $query = "SELECT e.idEquipo, e.NombreEquipo, e.etiqueta_inventario, e.SerialEquipo, dep.idDpto AS idDepartamento, dep.NombreDpto AS departamento, te.idTipo, te.NombreTipo AS tipo,
+                 ct.idToner AS idTonerCompatible 
                   FROM equipos e 
                   JOIN departamentos dep ON e.idDepartamento = dep.idDpto
-                  JOIN tiposequipos te ON e.idTipo = te.idTipo";
+                  JOIN tiposequipos te ON e.idTipo = te.idTipo LEFT JOIN  compatibilidad_toner ct ON e.idEquipo = ct.idEquipo";
 
         $where_clauses = [];
         $params = [];
@@ -67,8 +68,16 @@ class DispositivoController {
         $resultado_dispositivos = $stmt->get_result();
 
         // --- OBTENER DATOS PARA LOS SELECTORES DEL FILTRO ---
-        $deptos = $db->query("SELECT idDpto, NombreDpto FROM departamentos ORDER BY NombreDpto");
-        $tipos = $db->query("SELECT idTipo, NombreTipo FROM tiposequipos ORDER BY NombreTipo");
+        //Obtenemos los datos y los guardamos en arrays para poder reutilizarlos
+
+        $deptos_result = $db->query("SELECT idDpto, NombreDpto FROM departamentos ORDER BY NombreDpto");
+        $tipos_result = $db->query("SELECT idTipo, NombreTipo FROM tiposequipos ORDER BY NombreTipo");
+        $toners_result = $db->query("SELECT idToner, modeloToner FROM toner ORDER BY modeloToner");
+
+
+        $deptos = $deptos_result->fetch_all(MYSQLI_ASSOC);
+        $tipos = $tipos_result->fetch_all(MYSQLI_ASSOC);
+        $toners = $toners_result->fetch_all(MYSQLI_ASSOC);
 
         // --- RENDERIZAR LA PÁGINA COMPLETA ---
         require_once '../app/views/layouts/header.php';
@@ -141,10 +150,15 @@ class DispositivoController {
             }
         }
         
+        $deptos_result = $db->query("SELECT idDpto, NombreDpto FROM departamentos ORDER BY NombreDpto");
+        $tipos_result = $db->query("SELECT idTipo, NombreTipo, ReqToner FROM tiposequipos ORDER BY NombreTipo");
+        $toners_result = $db->query("SELECT idToner, modeloToner FROM toner ORDER BY modeloToner");
+
+
         // --- OBTENER DATOS PARA LOS SELECTORES DEL FORMULARIO ---
-        $deptos = $db->query("SELECT idDpto, NombreDpto FROM departamentos ORDER BY NombreDpto");
-        $tipos = $db->query("SELECT idTipo, NombreTipo FROM tiposequipos ORDER BY NombreTipo");
-        $toners = $db->query("SELECT idToner, modeloToner FROM toner ORDER BY modeloToner");
+        $deptos = $deptos_result->fetch_all(MYSQLI_ASSOC);
+        $tipos = $tipos_result->fetch_all(MYSQLI_ASSOC);
+        $toners = $toners_result->fetch_all(MYSQLI_ASSOC);
 
 
 
@@ -154,6 +168,56 @@ class DispositivoController {
         require_once '../app/views/layouts/footer.php';
         
         $db->close();
+    }
+
+
+    public function editar($id) {
+        //Solo se procesara si es una peticion POST
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $db = conectarDB();
+
+            //validar que el id es un entero
+            $idEquipo = filter_var($id, FILTER_VALIDATE_INT);
+            if (!$idEquipo) {
+                header('Location: ' . BASE_URL . 'dispositivos');
+                exit;
+            }
+
+            //Recoger y sanitizar datos del formulario
+            $nombre = $db->real_escape_string($_POST['NombreEquipo'] ?? '');
+            $etiqueta = $db->real_escape_string($_POST['etiqueta_inventario'] ?? '');
+            $serie = $db->real_escape_string($_POST['SerialEquipo'] ?? '');
+            $id_tipo = filter_input(INPUT_POST, 'idTipo', FILTER_VALIDATE_INT);
+            $id_departamento = filter_input(INPUT_POST, 'idDpto', FILTER_VALIDATE_INT);
+            $id_toner_compatible = filter_input(INPUT_POST, 'toner_compatible', FILTER_VALIDATE_INT);
+
+
+            //Actualizar la tabla principal 'equipos'
+            $stmt_equipo = $db->prepare("UPDATE equipos SET NombreEquipo = ?, etiqueta_inventario = ?, SerialEquipo = ?, idTipo = ?, idDepartamento = ? WHERE idEquipo = ?");
+            $stmt_equipo->bind_param("sssiii", $nombre, $etiqueta, $serie, $id_tipo, $id_departamento, $idEquipo);
+            $stmt_equipo->execute();
+            $stmt_equipo->close();
+            
+            // Manejar la compatibilidad del tóner (borrar la existente e insertar la nueva si aplica)
+            // Este es un enfoque simple y efectivo.
+            $stmt_delete_toner = $db->prepare("DELETE FROM compatibilidad_toner WHERE idEquipo = ?");
+            $stmt_delete_toner->bind_param("i", $idEquipo);
+            $stmt_delete_toner->execute();
+            $stmt_delete_toner->close();
+
+            if ($id_toner_compatible) {
+                $stmt_insert_toner = $db->prepare("INSERT INTO compatibilidad_toner (idEquipo, idToner) VALUES (?, ?)");
+                $stmt_insert_toner->bind_param("ii", $idEquipo, $id_toner_compatible);
+                $stmt_insert_toner->execute();
+                $stmt_insert_toner->close();
+            }
+
+            $db->close();
+            
+            // Redirigir de vuelta a la lista de dispositivos
+            header('Location: ' . BASE_URL . 'dispositivos');
+            exit;
+        }
     }
 
 
@@ -266,15 +330,17 @@ public function cambioTonerCrear() {
     }
     
     // Obtener datos para los selectores del formulario
-    $query_impresoras = "SELECT e.idEquipo, e.NombreEquipo, e.etiqueta_inventario, d.NombreDpto, ct.idToner AS idTonerCompatible
+    $query_impresoras = "SELECT e.idEquipo, e.NombreEquipo, e.etiqueta_inventario, d.NombreDpto, d.ubicacion, ct.idToner AS idTonerCompatible
                          FROM equipos e
                          JOIN tiposequipos te ON e.idTipo = te.idTipo
                          JOIN departamentos d ON e.idDepartamento = d.idDpto 
                          LEFT JOIN compatibilidad_toner ct ON e.idEquipo = ct.idEquipo
                          WHERE te.ReqToner = 1";
-    $impresoras = $db->query($query_impresoras);
+    $impresoras_result = $db->query($query_impresoras);
+    $impresoras = $impresoras_result->fetch_all(MYSQLI_ASSOC);
     
-    $toners = $db->query("SELECT idToner, modeloToner FROM toner ORDER BY modeloToner");
+    $toners_result = $db->query("SELECT idToner, modeloToner FROM toner ORDER BY modeloToner");
+    $toners = $toners_result->fetch_all(MYSQLI_ASSOC);
 
     // Renderizar la vista del formulario
     require_once '../app/views/layouts/header.php';
@@ -283,6 +349,87 @@ public function cambioTonerCrear() {
 
     $db->close();
 }
+
+/**
+ * Genera un comprobante en PDF para un cambio de tóner.
+ * URL: /cambio-toner/generar-pdf
+ */
+public function generarPdfCambioToner() {
+    //Se incluye la libreria FPDF
+    require_once __DIR__ . '/../libs/fpdf.php';
+
+    
+    // Obtener datos de la URL
+    $idEquipo = filter_input(INPUT_GET, 'equipo', FILTER_VALIDATE_INT);
+    $idToner = filter_input(INPUT_GET, 'toner', FILTER_VALIDATE_INT);
+    $fecha = $_GET['fecha'] ?? date('Y-m-d');
+
+    if (!$idEquipo || !$idToner) {
+        die("Error: Faltan datos para generar el PDF.");
+    }
+
+    // Obtener los nombres desde la base de datos
+    $db = conectarDB();
+    $query = "SELECT e.NombreEquipo, d.NombreDpto, t.modeloToner
+              FROM equipos e
+              JOIN departamentos d ON e.idDepartamento = d.idDpto
+              JOIN toner t ON t.idToner = ?
+              WHERE e.idEquipo = ?";
+    $stmt = $db->prepare($query);
+    $stmt->bind_param("ii", $idToner, $idEquipo);
+    $stmt->execute();
+    $resultado = $stmt->get_result()->fetch_assoc();
+    $db->close();
+    
+    if (!$resultado) {
+        die("Error: No se encontraron los datos del equipo o tóner.");
+    }
+
+    $nombreEquipo = $resultado['NombreEquipo'];
+    $nombreDpto = $resultado['NombreDpto'];
+    $modeloToner = $resultado['modeloToner'];
+
+    // --- CREACIÓN DEL PDF CON FPDF ---
+    $pdf = new FPDF('P', 'mm', 'Letter');
+    $pdf->AddPage();
+    $pdf->SetFont('Arial', 'B', 16);
+    
+    // Título
+    $pdf->Cell(0, 10, utf8_decode('Comprobante de Salida de Tóner'), 0, 1, 'C');
+    $pdf->Ln(10); // Salto de línea
+
+    // Fecha
+    $pdf->SetFont('Arial', '', 12);
+    $pdf->Cell(0, 10, 'Fecha: ' . date("d/m/Y", strtotime($fecha)), 0, 1, 'R');
+    $pdf->Ln(10);
+    
+    // Párrafo de descripción
+    $pdf->SetFont('Arial', '', 12);
+    $texto = "Por medio de la presente se certifica la salida del siguiente consumible con destino a la Torre Empresarial, para ser entregado al Departamento de $nombreDpto para uso en el equipo $nombreEquipo.";
+    $pdf->MultiCell(0, 7, utf8_decode($texto));
+    $pdf->Ln(15);
+    
+    // Tabla con el consumible
+    $pdf->SetFont('Arial', 'B', 12);
+    $pdf->Cell(40, 10, 'Cantidad', 1, 0, 'C');
+    $pdf->Cell(150, 10, 'Modelo del Consumible', 1, 1, 'C');
+    
+    $pdf->SetFont('Arial', '', 12);
+    $pdf->Cell(40, 10, '1', 1, 0, 'C');
+    $pdf->Cell(150, 10, utf8_decode($modeloToner), 1, 1, 'C');
+    $pdf->Ln(30);
+
+    // Firmas
+    $pdf->Cell(95, 10, '_________________________', 0, 0, 'C');
+    $pdf->Cell(95, 10, '_________________________', 0, 1, 'C');
+    $pdf->Cell(95, 7, 'Entregado por', 0, 0, 'C');
+    $pdf->Cell(95, 7, 'Recibido por', 0, 1, 'C');
+
+    // Salida del PDF
+    $pdf->Output('I', 'Comprobante_Toner.pdf');
+    exit;
+}
+
 
 
 

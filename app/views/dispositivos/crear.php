@@ -45,9 +45,9 @@
                     <label for="idTipo">Tipo de Dispositivo</label>
                     <select id="idTipo" name="idTipo" class="form-control" required>
                         <option value="">-- Seleccione un tipo --</option>
-                        <?php while($tipo = $tipos->fetch_assoc()): ?>
-                            <option value="<?php echo $tipo['idTipo']; ?>"><?php echo htmlspecialchars($tipo['NombreTipo']); ?></option>
-                        <?php endwhile; ?>
+                        <?php foreach($tipos as $tipo_item): ?>
+                            <option value="<?php echo $tipo_item['idTipo']; ?>" data-req-toner="<?php echo $tipo_item['ReqToner']; ?>"><?php echo htmlspecialchars($tipo_item['NombreTipo']); ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
                 
@@ -55,20 +55,20 @@
                     <label for="idDpto">Departamento</label>
                     <select id="idDpto" name="idDpto" class="form-control" required>
                         <option value="">-- Seleccione un departamento --</option>
-                        <?php while($depto = $deptos->fetch_assoc()): ?>
+                        <?php foreach($deptos as $depto): ?>
                             <option value="<?php echo $depto['idDpto']; ?>"><?php echo htmlspecialchars($depto['NombreDpto']); ?></option>
-                        <?php endwhile; ?>
+                        <?php endforeach; ?>
                     </select>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="toner_compatible">Tóner Compatible (solo si es impresora)</label>
+            <div class="form-group" id="toner-group" style="display: none;">
+                <label for="toner_compatible">Tóner Compatible</label>
                 <select id="toner_compatible" name="toner_compatible" class="form-control">
                     <option value="">-- Seleccione un modelo de tóner --</option>
-                    <?php while($toner_item = $toners->fetch_assoc()): ?>
+                    <?php foreach($toners as $toner_item): ?>
                             <option value="<?php echo $toner_item['idToner']; ?>"><?php echo htmlspecialchars($toner_item['modeloToner']); ?></option>
-                    <?php endwhile; ?>
+                    <?php endforeach; ?>
                 </select>
             </div>
 
@@ -79,6 +79,32 @@
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tipoSelect = document.getElementById('idTipo');
+    const tonerGroup = document.getElementById('toner-group');
+    
+
+    tipoSelect.addEventListener('change', function() {
+        // Obtenemos la opción seleccionada actualmente
+        const selectedOption = this.options[this.selectedIndex];
+        
+        // Leemos el valor de nuestro atributo personalizado 'data-req-toner'
+        const requiereToner = selectedOption.dataset.reqToner;
+        
+        // Comprobamos si el valor es '1'
+        if (requiereToner === '1') {
+            // Si requiere tóner, mostramos el campo del tóner
+            tonerGroup.style.display = 'block';
+        } else {
+            // Si no, lo ocultamos
+            tonerGroup.style.display = 'none';
+        }
+    });
+});
+</script>
+
 
 <!-- Estilos opcionales para los mensajes de error -->
 <style>

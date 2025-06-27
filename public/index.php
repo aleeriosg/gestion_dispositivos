@@ -7,6 +7,7 @@ require_once '../app/controllers/DispositivoController.php';
 require_once '../app/controllers/PaginasController.php';
 require_once '../app/controllers/DepartamentoController.php';
 require_once '../app/controllers/TonerController.php';
+require_once '../app/controllers/tipoEquipoController.php';
 
 
 // Obtener la URL y limpiarla
@@ -28,6 +29,7 @@ $route = $url_parts[0] === '' ? 'dashboard' : $url_parts[0];
 $paginasController = new PaginasController();
 $dispositivoController = new DispositivoController();
 $departamentoController = new DepartamentoController();
+$tipoEquipoController = new TipoEquipoController();
 
 // Enrutamiento basado en la ruta principal
 switch ($route) {
@@ -42,10 +44,11 @@ switch ($route) {
                 case 'crear':
                     $dispositivoController->crear();
                     break;
-                // case 'editar':
-                //     // Aquí capturaríamos el ID de la tercera parte: $id = $url_parts[2] ?? null;
-                //     // $dispositivoController->editar($id);
-                //     break;
+                case 'editar':
+                    // Aquí capturamos el ID de la URL
+                    $id = $url_parts[2] ?? null;
+                    $dispositivoController->editar($id);
+                    break;
                 default:
                     $paginasController->error404();
                     break;
@@ -57,18 +60,29 @@ switch ($route) {
     break;
         
     case 'cambio-toner':
-        if (isset($url_parts[1]) && $url_parts[1] === 'crear') {
-            // URL: /cambio-toner/crear -> Llama al método del formulario
+    if (isset($url_parts[1])) {
+        if ($url_parts[1] === 'crear') {
             $dispositivoController->cambioTonerCrear();
+        } elseif ($url_parts[1] === 'generar-pdf') {
+            $dispositivoController->generarPdfCambioToner();
         } else {
-            // URL: /cambio-toner -> Llama al método del historial
-            $dispositivoController->cambioTonerIndex();
+            $paginasController->error404();
         }
+    } else {
+        $dispositivoController->cambioTonerIndex();
+    }
     break;
+    
 
     case 'departamentos':
         $departamentoController->index();
     break;
+
+
+    case 'tipos-equipo':
+        $tipoEquipoController->index();
+    break;
+
 
         /*
     case 'toners':

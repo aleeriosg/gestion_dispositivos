@@ -59,7 +59,7 @@ require_once __DIR__ . '/../../config/config.php';
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="<?php echo BASE_URL; ?>dispositivos/tipos" class="nav-link">
+                        <a href="<?php echo BASE_URL; ?>tipos-equipo" class="nav-link">
                             <i class="fas fa-bars"></i>
                             <span class="text">Tipo Dispositivos</span>
                         </a>

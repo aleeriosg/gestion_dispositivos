@@ -496,7 +496,7 @@ table{
     font-size: 2.5rem;
 }
 
-.action-links a{
+.action-links button{
     border: 1px solid;
     border-radius: 1.3rem;
     padding: 0.3rem;
@@ -507,6 +507,13 @@ table{
 .edit{
     color: var(--button-hover);
     border-color: var(--button-hover);
+    cursor: pointer;
+}
+
+.edit:hover{
+    color: var(--contrast);
+    background-color: var(--font-sidebar);
+    cursor: pointer;
 }
 
 .move{
@@ -594,4 +601,179 @@ table{
 
 .dropdown:hover .dropdown-content {
   display: block;
+}
+
+        /*---------- ESTILOS PARA LA MODAL -----------*/
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000; 
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+  align-items: center;
+  justify-content: center;
+  opacity: 0; 
+  transition: opacity 0.3s ease;
+}
+
+.modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+.modal.active .modal-content {
+    transform: scale(1);
+}
+
+
+.modal-content { 
+  background-color: #FFFFFF;
+  border-radius: 1rem;
+  width: 70%; 
+  max-width: 50rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  overflow: hidden; 
+  transform: scale(0.95); 
+  transition: transform 0.3s ease;
+  padding: 1.5rem;
+}
+
+.modal-header {
+  padding: 0.5rem 2rem;
+  border-bottom: 1px solid var(--border-gray);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#EditDeviceModal .modal-header h2 { 
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--font-sidebar);
+    margin: 0;
+    line-height: 1.3;
+}
+
+#EditDeviceModal .modal-header i{ 
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--font-sidebar);
+    margin-right: 1rem;
+    line-height: 1.2;
+}
+#EditDeviceModal .modal-close {
+    background: none;
+    border: none;
+    font-size: 2.6rem;
+    font-weight: 400; 
+    color: var(--font-sidebar);
+    opacity: 0.8;
+    padding: 0;
+    line-height: 1;
+}
+
+#EditDeviceModal .modal-close:hover {
+    color: var(--danger-text);
+}
+
+#EditDeviceModal .modal-body {
+    padding: 2rem 2.5rem;
+    max-height: 70vh; 
+    overflow-y: auto;
+}
+
+#EditDeviceModal .modal-body > p:first-of-type {
+    font-size: 1.4rem;
+    color: var(--font-sidebar);
+    margin-top: 0;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+#EditDeviceModal .modal-footer { 
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--sidebar);
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  background-color: #FFFFFF;
+}
+
+#EditDeviceModal .form-group { 
+    margin-bottom: 1.8rem;
+}
+
+#EditDeviceModal .form-group label { 
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 600; 
+    font-size: 1.4rem;
+    color: var(--font-sidebar);
+}
+
+#EditDeviceModal .form-group input[type="text"],
+#EditDeviceModal .form-group select { 
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--sidebar);
+    border-radius: 0.5rem;
+    font-size: 1.4rem;
+    font-family: "Poppins", serif;
+    background-color: #FFFFFF;
+    color: var(--font-sidebar);
+    box-sizing: border-box; 
+}
+#EditDeviceModal .form-group input[type="text"]::placeholder {
+    color: var(--sidebar);
+    
+}
+
+#EditDeviceModal .form-group input[type="text"]:focus,
+#EditDeviceModal .form-group select:focus {
+    border: 2px solid;
+    border-color: var(--success-text);
+    outline: none;
+}
+
+#EditDeviceModal .modal-footer button[name="edit_device_submit"].btn-primary {
+    background-color: var(--font-sidebar);
+    color: var(--contrast);
+    padding: 0.9rem 2rem;
+    border-radius: 0.5rem;
+    border: none;
+    font-family: "Poppins", serif;
+    font-size: 1.4rem ;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    line-height: normal;
+}
+
+#EditDeviceModal .modal-footer button[name="edit_device_submit"].btn-primary:hover {
+    background-color: var(--sidebar);
+    color: var(--font-sidebar)
+}
+
+#editDeviceForm .modal-footer button#cancelEditDeviceModalBtn.btn-secondary {
+    background-color: #FFFFFF;
+    color: var(--font-sidebar);
+    border: 1px solid var(--font-sidebar);
+    padding: 0.9rem 2rem;
+    border-radius: 0.5rem;
+    font-family: "Poppins", serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    line-height: normal;
+}
+
+#ediDeviceForm .modal-footer button#cancelEditDeviceModalBtn.btn-secondary:hover {
+    background-color: var(--sidebar);
+    border-color: var(--sidebar);
+    color: var(--font-sidebar);
 }

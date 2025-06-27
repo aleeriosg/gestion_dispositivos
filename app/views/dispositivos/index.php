@@ -13,22 +13,22 @@
                     <label for="departamento">Filtrar por Departamento</label>
                     <select id="departamento" name="departamento" class="form-control">
                         <option value="">-- Todos --</option>
-                        <?php while($depto = $deptos->fetch_assoc()): ?>
+                        <?php foreach($deptos as $depto): ?>
                             <option value="<?php echo $depto['idDpto']; ?>" <?php echo ($depto_actual == $depto['idDpto']) ? 'selected' : ''; ?>>
                                 <?php echo htmlspecialchars($depto['NombreDpto']); ?>
                             </option>
-                        <?php endwhile; ?>
+                        <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="third-width">
                     <label for="tipo">Filtrar por Tipo de Equipo</label>
                     <select id="tipo" name="tipo" class="form-control">
                         <option value="">-- Todos --</option>
-                        <?php while($tipo_item = $tipos->fetch_assoc()): ?>
+                        <?php foreach($tipos as $tipo_item): ?>
                             <option value="<?php echo $tipo_item['idTipo']; ?>" <?php echo ($tipo_actual == $tipo_item['idTipo']) ? 'selected' : ''; ?>>
                                 <?php echo htmlspecialchars($tipo_item['NombreTipo']); ?>
                             </option>
-                        <?php endwhile; ?>
+                        <?php endforeach; ?>
                     </select>
                 </div>
             </div>
@@ -77,9 +77,17 @@
 
                                     
                             <td class="action-links">
-                                <!-- Enlaces a futuras funcionalidades -->
-                                <a href="#" class="edit" id="edit-device-btn">Editar</a> 
-                                <!--<a href="#" class="move">Mantenimiento</a>-->
+
+                                <button type="button" class="edit edit-device-btn" 
+                                    data-id="<?php echo $dispositivo['idEquipo']; ?>"
+                                    data-nombre="<?php echo htmlspecialchars($dispositivo['NombreEquipo']); ?>"
+                                    data-etiqueta="<?php echo htmlspecialchars($dispositivo['etiqueta_inventario']); ?>"
+                                    data-serial="<?php echo htmlspecialchars($dispositivo['SerialEquipo']); ?>"
+                                    data-idtipo="<?php echo $dispositivo['idTipo']; ?>"
+                                    data-iddpto="<?php echo $dispositivo['idDepartamento']; ?>"
+                                    data-idtoner="<?php echo $dispositivo['idTonerCompatible'] ?? ''; // Necesitaremos esta columna de la BBDD ?>">
+                                    Editar
+                                </button>
                             </td>
                         </tr>
                         <?php endwhile; ?>
@@ -97,8 +105,8 @@
 <div class="modal" id="EditDeviceModal">
         <div class="modal-content" style="max-width: 55rem;">
             <div class="modal-header">
-                <h2><i class="fas fa-user-edit"></i> Editar Dispositivo</h2>
-                <button type="button" class="modal-close" id="closeEditUserModalBtn">×</button>
+                <h2><i class="fas fa-laptop"></i> Editar Dispositivo</h2>
+                <button type="button" class="modal-close" id="closeEditDeviceModalBtn">×</button>
             </div>
             <form method="POST" action="" id="editDeviceForm">
                 <div class="modal-body">
@@ -121,41 +129,39 @@
                     <input type="text" id="SerialEquipo" name="SerialEquipo" class="form-control" placeholder="Opcional pero recomendado">
                 </div>
 
-                <div class="form-group-medio">
-                    <div class="half-width">
-                        <label for="idTipo">Tipo de Dispositivo</label>
-                        <select id="idTipo" name="idTipo" class="form-control" required>
-                            <option value="">-- Seleccione un tipo --</option>
-                            <?php while($tipo = $tipos->fetch_assoc()): ?>
-                                <option value="<?php echo $tipo['idTipo']; ?>"><?php echo htmlspecialchars($tipo['NombreTipo']); ?></option>
-                            <?php endwhile; ?>
-                        </select>
-                    </div>
-                    
-                    <div class="half-width">
-                        <label for="idDpto">Departamento</label>
-                        <select id="idDpto" name="idDpto" class="form-control" required>
-                            <option value="">-- Seleccione un departamento --</option>
-                            <?php while($depto = $deptos->fetch_assoc()): ?>
-                                <option value="<?php echo $depto['idDpto']; ?>"><?php echo htmlspecialchars($depto['NombreDpto']); ?></option>
-                            <?php endwhile; ?>
-                        </select>
-                    </div>
+                <div class="form-group">
+                    <label for="idTipo">Tipo de Dispositivo</label>
+                    <select id="idTipo" name="idTipo" class="form-control" required>
+                        <option value="">-- Seleccione un tipo --</option>
+                        <?php foreach($tipos as $tipo_item): ?>
+                            <option value="<?php echo $tipo_item['idTipo']; ?>"><?php echo htmlspecialchars($tipo_item['NombreTipo']); ?></option>
+                            <?php endforeach; ?>
+                    </select>
                 </div>
-
+                    
+                <div class="form-group">
+                    <label for="idDpto">Departamento</label>
+                    <select id="idDpto" name="idDpto" class="form-control" required>
+                        <option value="">-- Seleccione un departamento --</option>
+                        <?php foreach($deptos as $depto): ?>
+                            <option value="<?php echo $depto['idDpto']; ?>"><?php echo htmlspecialchars($depto['NombreDpto']); ?></option>
+                            <?php endforeach; ?>
+                    </select>
+                </div>
+                
                 <div class="form-group">
                     <label for="toner_compatible">Tóner Compatible (solo si es impresora)</label>
                     <select id="toner_compatible" name="toner_compatible" class="form-control">
                         <option value="">-- Seleccione un modelo de tóner --</option>
-                        <?php while($toner_item = $toners->fetch_assoc()): ?>
+                        <?php foreach($toners as $toner_item): ?>
                                 <option value="<?php echo $toner_item['idToner']; ?>"><?php echo htmlspecialchars($toner_item['modeloToner']); ?></option>
-                        <?php endwhile; ?>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn-secondary" id="cancelEditUserModalBtn">Cancelar</button>
-                    <button type="submit" name="edit_user_submit" class="btn-primary">Guardar Cambios</button>
+                    <button type="button" class="btn-secondary" id="cancelEditDeviceModalBtn">Cancelar</button>
+                    <button type="submit" name="edit_device_submit" class="btn-primary">Guardar Cambios</button>
                 </div>
 
             </form>
@@ -165,5 +171,50 @@
 
 
 <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const editDevicemodal = document.getElementById('EditDeviceModal');
+        //const editButtons = document.querySelectorAll('.edit-device-btn');
+        //const closeModalBtn = document.getElementById('closeEditDeviceModalBtn');
+        //const cancelModalBtn = document.getElementById('cancelEditDeviceModalBtn');
+        const editForm = document.getElementById('editDeviceForm');
 
+
+
+        // Abrir la modal al hacer clic en cualquier boton editar
+        document.querySelectorAll('.edit-device-btn').forEach(button => {
+            button.addEventListener('click', function(e){
+                e.preventDefault();
+
+                // Obtenemos los datos desde los atributos data-
+                const id = this.dataset.id;
+                const nombre = this.dataset.nombre;
+                const etiqueta = this.dataset.etiqueta;
+                const serial = this.dataset.serial;
+                const idTipo = this.dataset.idtipo;
+                const idDpto = this.dataset.iddpto;
+                const idToner = this.dataset.idtoner;
+
+                // Se construye la URL para el action del formulario
+                const baseUrl = '<?php echo BASE_URL; ?>';
+                editForm.action = `${baseUrl}dispositivos/editar/${id}`;
+
+                // Se rellenan los campos del formulario en el modal
+                editForm.querySelector('#NombreEquipo').value = nombre;
+                editForm.querySelector('#etiqueta_inventario').value = etiqueta;
+                editForm.querySelector('#SerialEquipo').value = serial;
+                editForm.querySelector('#idTipo').value = idTipo;
+                editForm.querySelector('#idDpto').value = idDpto;
+                editForm.querySelector('#toner_compatible').value = idToner;
+
+                // Mostrar la modal
+                editDevicemodal.classList.add('active');
+            });
+        });
+
+        // Eventos para cerrar la modal
+        document.getElementById('closeEditDeviceModalBtn')?.addEventListener('click', () => editDevicemodal.classList.remove('active'));
+        document.getElementById('cancelEditDeviceModalBtn')?.addEventListener('click', () => editDevicemodal.classList.remove('active'));
+        editDevicemodal?.addEventListener('click', e => { if (e.target === editDevicemodal) editDevicemodal.classList.remove('active'); });
+
+    });
 </script>
