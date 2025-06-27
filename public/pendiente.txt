@@ -2,9 +2,8 @@
 2. Que me permita hacer reportes por impresora, fecha, departamento
 3. Que se muestre la vista para registrar un nuevo departamento. (HECHO)
 4. Crear la vista para que se puedan añadir tipos de dispositivos. (HECHO)
-5. Que en el formulario de cambio de toner permita generar el pdf de salida del toner.
+5. Que en el formulario de cambio de toner permita generar el pdf de salida del toner. (HECHO)
 6. Configurar el boton de editar dispositivo para que permita hacer modificaciones. (HECHO)
-7. Trabajar en la vista para el mantenimiento a los disposiivos (Ver tabla de movimientos). (ESTÁ EN VEREMOS)
-8. Que en los cambios de toner se pueda filtrar por modelo de toner. 
-9. Mostrar todas las impresoras con su tipo de toner. 
-10. Hacer pruebas en el sistema.
+7. Que en los cambios de toner se pueda filtrar por modelo de toner. 
+8. Mostrar todas las impresoras con su tipo de toner. 
+9. Hacer pruebas en el sistema.

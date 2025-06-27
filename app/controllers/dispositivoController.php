@@ -350,6 +350,7 @@ public function cambioTonerCrear() {
     $db->close();
 }
 
+
 /**
  * Genera un comprobante en PDF para un cambio de tóner.
  * URL: /cambio-toner/generar-pdf
@@ -407,7 +408,7 @@ public function generarPdfCambioToner() {
     $pdf->SetFont('Arial', '', 12);
     $texto = "Por medio de la presente se certifica la salida del siguiente consumible con destino a la Torre Empresarial, para ser entregado al Departamento de $nombreDpto para uso en el equipo $nombreEquipo.";
     $pdf->MultiCell(0, 7, utf8_decode($texto));
-    $pdf->Ln(15);
+    $pdf->Ln(30);
     
     // Tabla con el consumible
     $pdf->SetFont('Arial', 'B', 12);
@@ -417,7 +418,7 @@ public function generarPdfCambioToner() {
     $pdf->SetFont('Arial', '', 12);
     $pdf->Cell(40, 10, '1', 1, 0, 'C');
     $pdf->Cell(150, 10, utf8_decode($modeloToner), 1, 1, 'C');
-    $pdf->Ln(30);
+    $pdf->Ln(60);
 
     // Firmas
     $pdf->Cell(95, 10, '_________________________', 0, 0, 'C');
@@ -426,7 +427,7 @@ public function generarPdfCambioToner() {
     $pdf->Cell(95, 7, 'Recibido por', 0, 1, 'C');
 
     // Salida del PDF
-    $pdf->Output('I', 'Comprobante_Toner.pdf');
+    $pdf->Output('I', 'salida_toner.pdf');
     exit;
 }
 

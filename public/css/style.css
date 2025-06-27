@@ -363,6 +363,7 @@ h2{
 
 
 .form-group-tres input, .form-group-tres select{
+    font-family: "Poppins", serif;
     background-color: var(--background-primary);
     width: 100%;
     padding: 0.8rem;
@@ -374,6 +375,7 @@ h2{
 }
 
 .form-group-medio input, .form-group-medio select{
+    font-family: "Poppins", serif;
     background-color: var(--background-primary);
     width: 100%;
     padding: 0.8rem;
@@ -385,6 +387,7 @@ h2{
 }
 
 .form-group input, .form-group select{
+    font-family: "Poppins", serif;
     background-color: var(--background-primary);
     width: 100%;
     padding: 0.8rem;

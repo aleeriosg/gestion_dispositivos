@@ -44,7 +44,7 @@
 
 
                 <!------- BOTÓN PARA GENERAR PDF (inicialmente oculto) ------>
-                <a href="#" id="btn-generar-pdf" class="btn btn-primary" style="display: none;" target="_blank">
+                <a href="#" id="btn-generar-pdf" class="btn btn-secondary" style="display: none;" target="_blank">
                     Generar Salida
                 </a>
             </div>

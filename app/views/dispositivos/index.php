@@ -111,54 +111,53 @@
             <form method="POST" action="" id="editDeviceForm">
                 <div class="modal-body">
                     <p>Modifica la información del Dispositivo</p>
-                </div>
+            
+                    <div class="form-group">
+                        <label for="NombreEquipo">Nombre del Dispositivo (Modelo)</label>
+                        <input type="text" id="NombreEquipo" name="NombreEquipo" class="form-control" required placeholder="Ej: CPU HP Pro Desk">
+                    </div>
                 
-                <div class="form-group">
-                    <label for="NombreEquipo">Nombre del Dispositivo (Modelo)</label>
-                    <input type="text" id="NombreEquipo" name="NombreEquipo" class="form-control" required placeholder="Ej: CPU HP Pro Desk">
-                </div>
-            
-                <div class="form-group">
-                    <label for="etiqueta_inventario">Etiqueta del Dispositivo (Apodo)</label>
-                    <input type="text" id="etiqueta_inventario" name="etiqueta_inventario" class="form-control" required placeholder="Ej: PC-CONT-02">
-                </div>
+                    <div class="form-group">
+                        <label for="etiqueta_inventario">Etiqueta del Dispositivo (Apodo)</label>
+                        <input type="text" id="etiqueta_inventario" name="etiqueta_inventario" class="form-control" required placeholder="Ej: PC-CONT-02">
+                    </div>
 
-            
-                <div class="form-group">
-                    <label for="SerialEquipo">Número de Serie</label>
-                    <input type="text" id="SerialEquipo" name="SerialEquipo" class="form-control" placeholder="Opcional pero recomendado">
-                </div>
+                
+                    <div class="form-group">
+                        <label for="SerialEquipo">Número de Serie</label>
+                        <input type="text" id="SerialEquipo" name="SerialEquipo" class="form-control" placeholder="Opcional pero recomendado">
+                    </div>
 
-                <div class="form-group">
-                    <label for="idTipo">Tipo de Dispositivo</label>
-                    <select id="idTipo" name="idTipo" class="form-control" required>
-                        <option value="">-- Seleccione un tipo --</option>
-                        <?php foreach($tipos as $tipo_item): ?>
-                            <option value="<?php echo $tipo_item['idTipo']; ?>"><?php echo htmlspecialchars($tipo_item['NombreTipo']); ?></option>
-                            <?php endforeach; ?>
-                    </select>
-                </div>
+                    <div class="form-group">
+                        <label for="idTipo">Tipo de Dispositivo</label>
+                        <select id="idTipo" name="idTipo" class="form-control" required>
+                            <option value="">-- Seleccione un tipo --</option>
+                            <?php foreach($tipos as $tipo_item): ?>
+                                <option value="<?php echo $tipo_item['idTipo']; ?>"><?php echo htmlspecialchars($tipo_item['NombreTipo']); ?></option>
+                                <?php endforeach; ?>
+                        </select>
+                    </div>
+                        
+                    <div class="form-group">
+                        <label for="idDpto">Departamento</label>
+                        <select id="idDpto" name="idDpto" class="form-control" required>
+                            <option value="">-- Seleccione un departamento --</option>
+                            <?php foreach($deptos as $depto): ?>
+                                <option value="<?php echo $depto['idDpto']; ?>"><?php echo htmlspecialchars($depto['NombreDpto']); ?></option>
+                                <?php endforeach; ?>
+                        </select>
+                    </div>
                     
-                <div class="form-group">
-                    <label for="idDpto">Departamento</label>
-                    <select id="idDpto" name="idDpto" class="form-control" required>
-                        <option value="">-- Seleccione un departamento --</option>
-                        <?php foreach($deptos as $depto): ?>
-                            <option value="<?php echo $depto['idDpto']; ?>"><?php echo htmlspecialchars($depto['NombreDpto']); ?></option>
+                    <div class="form-group">
+                        <label for="toner_compatible">Tóner Compatible (solo si es impresora)</label>
+                        <select id="toner_compatible" name="toner_compatible" class="form-control">
+                            <option value="">-- Seleccione un modelo de tóner --</option>
+                            <?php foreach($toners as $toner_item): ?>
+                                    <option value="<?php echo $toner_item['idToner']; ?>"><?php echo htmlspecialchars($toner_item['modeloToner']); ?></option>
                             <?php endforeach; ?>
-                    </select>
+                        </select>
+                    </div>
                 </div>
-                
-                <div class="form-group">
-                    <label for="toner_compatible">Tóner Compatible (solo si es impresora)</label>
-                    <select id="toner_compatible" name="toner_compatible" class="form-control">
-                        <option value="">-- Seleccione un modelo de tóner --</option>
-                        <?php foreach($toners as $toner_item): ?>
-                                <option value="<?php echo $toner_item['idToner']; ?>"><?php echo htmlspecialchars($toner_item['modeloToner']); ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" id="cancelEditDeviceModalBtn">Cancelar</button>
                     <button type="submit" name="edit_device_submit" class="btn-primary">Guardar Cambios</button>
