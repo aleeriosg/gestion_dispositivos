@@ -78,8 +78,8 @@ require_once __DIR__ . '/../../config/config.php';
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="<?php echo BASE_URL; ?>toner" class="nav-link">
-                            <i class="fas fa-print"></i>
+                        <a href="<?php echo BASE_URL; ?>toners" class="nav-link">
+                            <i class="fas fa-fill-drip"></i>
                             <span class="text">Nuevo Tóner</span>
                         </a>
                     </li>
@@ -90,7 +90,13 @@ require_once __DIR__ . '/../../config/config.php';
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="" class="nav-link">
+                        <a href="<?php echo BASE_URL; ?>movimientos/salida" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span class="text">Movimientos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="<?php echo BASE_URL; ?>reportes" class="nav-link">
                             <i class="fas fa-chart-bar"></i>
                             <span class="text">Reportes</span>
                         </a>

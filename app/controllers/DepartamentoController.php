@@ -21,16 +21,22 @@ class DepartamentoController {
         //Se procesa el formulario del nuevo departamento
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nomDpto = $db->real_escape_string($_POST['NombreDepartamento'] ?? '');
+            $ubicacion = $_POST['ubicacion'] ?? '';
 
             if (!$nomDpto) {
                 $errores[] = "El nombre del departamento no puede estar vacìo";
             
             }
+
+            // Validamos que la ubicación sea una de las opciones permitidas
+            if (!in_array($ubicacion, ['Torre Empresarial', 'Torre Promotora'])) {
+                $errores[] = "Por favor, seleccione una ubicación válida.";
+            }
             
             if (empty($errores)) {
 
-                $stmt = $db->prepare("INSERT INTO departamentos (NombreDpto) VALUES (?)");
-                $stmt->bind_param("s", $nomDpto);
+                $stmt = $db->prepare("INSERT INTO departamentos (NombreDpto, ubicacion) VALUES (?, ?)");
+                $stmt->bind_param("ss", $nomDpto, $ubicacion);
 
                 if ($stmt->execute()) {
                     /*Redirige para limpiar el formulario y evitar el 

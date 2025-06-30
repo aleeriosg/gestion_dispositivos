@@ -81,6 +81,15 @@
                     <label for="NombreDpto">Nombre del Departamento:</label>
                     <input type="text" id="NombreDepartamento" name="NombreDepartamento" class="form-control" placeholder="Ej: Recursos Humanos (RR.HH.)" required>
                 </div>
+                <div class="form-group">
+                    <label for="ubicacion">Ubicación</label>
+                    <select id="ubicacion" name="ubicacion" class="form-control" required>
+                        <option value="">-- Seleccione una ubicación --</option>
+                        <option value="Torre Empresarial">Torre Empresarial</option>
+                        <option value="Torre Promotora">Torre Promotora</option>
+                    </select>
+                </div>
+
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">Guardar Departamento</button>
                 </div>

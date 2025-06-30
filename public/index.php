@@ -8,6 +8,8 @@ require_once '../app/controllers/PaginasController.php';
 require_once '../app/controllers/DepartamentoController.php';
 require_once '../app/controllers/TonerController.php';
 require_once '../app/controllers/tipoEquipoController.php';
+require_once '../app/controllers/ReporteController.php';
+require_once '../app/controllers/MovimientoController.php';
 
 
 // Obtener la URL y limpiarla
@@ -30,6 +32,10 @@ $paginasController = new PaginasController();
 $dispositivoController = new DispositivoController();
 $departamentoController = new DepartamentoController();
 $tipoEquipoController = new TipoEquipoController();
+$reporteController = new ReporteController();
+$tonerController = new TonerController();
+$movimientoController = new MovimientoController();
+
 
 // Enrutamiento basado en la ruta principal
 switch ($route) {
@@ -83,12 +89,50 @@ switch ($route) {
         $tipoEquipoController->index();
     break;
 
+    case 'reportes':
+        if (isset($url_parts[1])) {
+            switch ($url_parts[1]) {
+                case 'toner-por-fecha':
+                    $reporteController->tonerPorFecha();
+                    break;
+                case 'historial-impresora':
+                    $reporteController->historialPorImpresora();
+                    break;
+                case 'dispositivos-por-departamento':
+                    $reporteController->dispositivosPorDepartamento();
+                    break;
+                default:
+                    $paginasController->error404();
+                    break;
+            }
+        } else {
+            // Si la URL es solo /reportes, muestra la página principal de reportes
+            $reporteController->index();
+        }
+        break;
 
-        /*
+        
     case 'toners':
         $tonerController->index();
     break;
-        */
+
+    case 'movimientos':
+        if (isset($url_parts[1])) {
+            switch ($url_parts[1]) {
+                case 'salida':
+                    $movimientoController->crearSalida();
+                    break;
+                case 'guardar-salida':
+                    $movimientoController->guardarSalida();
+                    break;
+                // Aquí iría la ruta para el PDF
+                // case 'generar-pdf-salida':
+                //     $movimientoController->generarPdfSalida();
+                //     break;
+            }
+        }
+        break;
+        
 
     default:
         $paginasController->error404();
