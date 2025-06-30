@@ -86,12 +86,12 @@ require_once __DIR__ . '/../../config/config.php';
                     <li class="nav-item">
                         <a href="<?php echo BASE_URL; ?>departamentos" class="nav-link">
                             <i class="fas fa-building"></i>
-                            <span class="text">Añadir departamento</span>
+                            <span class="text">Departamento</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="<?php echo BASE_URL; ?>movimientos/salida" class="nav-link">
-                            <i class="fas fa-chart-bar"></i>
+                            <i class="fas fa-arrows-left-right"></i>
                             <span class="text">Movimientos</span>
                         </a>
                     </li>

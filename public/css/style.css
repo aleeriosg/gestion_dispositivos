@@ -53,8 +53,6 @@ li {
     padding: 5rem 2rem;
 }
 
-
-
 /*------------------------ ESTILO PARA EL SIDEBAR --------------------*/
 
 .sidebar{
@@ -374,7 +372,7 @@ h2{
     margin-bottom: 1.5rem;
 }
 
-.form-group-medio input, .form-group-medio select{
+.form-group-medio input, .form-group-medio select, .form-group-medio button{
     font-family: "Poppins", serif;
     background-color: var(--background-primary);
     width: 100%;
@@ -780,3 +778,109 @@ table{
     border-color: var(--sidebar);
     color: var(--font-sidebar);
 }
+
+/*-----------------VISTA DE MOVIMIENTOS SALIDA-----------------*/
+.item-adder { 
+    display: flex; 
+    gap: 10px; 
+    margin-top: 10px; 
+} 
+
+.item-adder select{
+    font-family: "Poppins", serif;
+    background-color: var(--background-primary);
+    width: 100%;
+    padding: 0.8rem;
+    box-sizing: border-box;
+    border: 1px solid var(--sidebar);
+    border-radius: 0.8rem;
+    font-size: 1.4rem;
+}
+
+
+.add-panel { 
+    margin-top: 2rem;
+    margin-bottom: 3rem;   
+}
+
+.add-panel label{
+    font-family: "Poppins", serif;
+    font-size: 1.4rem;
+    color: var(--titles);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-action-adder{
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.form-action-adder button{
+    padding: 0.8rem 1.4rem;
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: "Poppins", serif;
+    transition: all 0.3s ease;
+    min-width: 12rem;
+}
+
+/*------------- VISTA PARA LA PAGINA DE REPORTES ------------*/
+.report-forms-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(50rem, 1fr)); 
+    gap: 2.5rem;
+}
+.descripcion{
+    font-size: 1.5rem;
+    color: var(--font-sidebar);
+    font-family: "Poppins", serif;
+}
+
+.mensaje-opcional {
+    font-size: 1.3rem;
+    color: var(--font-sidebar);
+    margin-bottom: 1.2rem;
+}
+
+
+.report-group-header { 
+    background-color: #f2f2f2; 
+    font-size: 1.1em; 
+}
+
+.cantidad-input{
+    font-family: "Poppins", serif;
+    background-color: var(--background-primary);
+    width: 8rem;
+    padding: 0.8rem;
+    box-sizing: border-box;
+    border: 1px solid var(--sidebar);
+    border-radius: 0.8rem;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-remove{
+    background-color: var(--background-primary);
+    color: var(--font-sidebar);
+    border: 1px solid var(--font-sidebar);
+
+    border-radius: 1rem;
+    cursor: pointer;
+    font-family: "Poppins", serif;
+    min-width: 3rem;
+
+    border-radius: 1.3rem;
+    padding: 0.3rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+

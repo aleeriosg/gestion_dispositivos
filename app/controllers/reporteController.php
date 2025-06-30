@@ -71,7 +71,7 @@ class ReporteController {
     public function historialPorImpresora() {
         $db = conectarDB();
 
-        $idImpresora = filer_input(INPUT_GET, 'idImpresora', FILTER_VALIDATE_INT);
+        $idImpresora = filter_input(INPUT_GET, 'idImpresora', FILTER_VALIDATE_INT);
         $fecha_inicio = $_GET['fecha_inicio'] ?? '1970-01-01';
         $fecha_fin = $_GET['fecha_fin'] ?? date('Y-m-d');
 

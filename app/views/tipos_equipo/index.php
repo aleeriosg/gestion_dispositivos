@@ -9,7 +9,7 @@
         <!-- Columna para la lista de tipos existentes -->
         <div class="card-contenido">
             <div class="table-container">
-                <h1>Tipos de Equipo Existentes</h1>
+                <h1>Tipos de Equipo Existentes</h1><br>
                 <table class="table">
                     <thead>
                         <tr>
@@ -39,7 +39,7 @@
 
         <!-- Columna para el formulario de nuevo tipo de equipo -->
         <div class="card-contenido">
-            <h1>Añadir Nuevo Tipo de Equipo</h1>
+            <h1>Añadir Nuevo Tipo de Equipo</h1><br>
 
             <?php if (!empty($mensaje)): ?>
                 <div class="alert alert-danger"><?php echo $mensaje; ?></div>

@@ -1,67 +1,81 @@
-<div class="card">
-    <h1>Registrar Movimiento de Salida</h1>
-    <p>Añada los equipos o tóners que saldrán del inventario para un departamento específico.</p>
-
-    <form id="form-salida" method="POST" action="<?php echo BASE_URL; ?>movimientos/guardar-salida">
-        <!-- ===== SELECCIÓN DEL DEPARTAMENTO Y OBSERVACIONES ===== -->
-        <div class="form-group-medio">
-            <div class="half-width">
-                <label for="id_dpto_destino">Departamento de Destino</label>
-                <select id="id_dpto_destino" name="id_dpto_destino" class="form-control" required>
-                    <option value="">-- Seleccione un departamento --</option>
-                    <?php foreach($departamentos as $depto): ?>
-                        <option value="<?php echo $depto['idDpto']; ?>" data-ubicacion="<?php echo htmlspecialchars($depto['ubicacion'] ?? ''); ?>"><?php echo htmlspecialchars($depto['NombreDpto']); ?></option>
-                    <?php endforeach; ?>
-                </select>
+<div class="contenedor">
+    <div class="card">
+        <form id="form-salida" method="POST" action="<?php echo BASE_URL; ?>movimientos/guardar-salida">
+            <h1>Registrar Movimiento de Salida</h1>
+            <p class="mensaje-opcional">Añada los equipos o tóners que saldrán del inventario para un departamento específico.</p><br>
+            <!-- ===== SELECCIÓN DEL DEPARTAMENTO Y OBSERVACIONES ===== -->
+            <div class="form-group-medio">
+                <div class="half-width">
+                    <label for="id_dpto_destino">Departamento de Destino</label>
+                    <select id="id_dpto_destino" name="id_dpto_destino" class="form-control" required>
+                        <option value="">-- Seleccione un departamento --</option>
+                        <?php foreach($departamentos as $depto): ?>
+                            <option value="<?php echo $depto['idDpto']; ?>" data-ubicacion="<?php echo htmlspecialchars($depto['ubicacion'] ?? ''); ?>"><?php echo htmlspecialchars($depto['NombreDpto']); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="half-width">
+                    <label for="observaciones">Observaciones (Opcional)</label>
+                    <input type="text" id="observaciones" name="observaciones" class="form-control">
+                </div>
             </div>
-            <div class="half-width">
-                <label for="observaciones">Observaciones (Opcional)</label>
-                <input type="text" id="observaciones" name="observaciones" class="form-control">
-            </div>
-        </div>
-        <hr>
+          
 
-        <!-- ===== PANEL PARA AÑADIR ITEMS ===== -->
-        <div class="add-panel">
-            <div class="form-group">
+            <!-- ===== PANEL PARA AÑADIR ITEMS ===== -->
+            <div class="add-panel">
                 <label>Añadir a la Salida:</label>
-                <button type="button" id="show-equipo-adder" class="btn btn-secondary">Añadir Equipo</button>
-                <button type="button" id="show-toner-adder" class="btn btn-secondary">Añadir Tóner</button>
+                <div class="form-group-medio">
+                    <div class="half-width">
+                        <button type="button" id="show-equipo-adder" class="btn btn-secondary">Añadir Equipo</button>
+                    </div>
+                    <div class="half-width">
+                        <button type="button" id="show-toner-adder" class="btn btn-secondary">Añadir Tóner</button>
+                    </div>
+                    
+                </div>
+                <div id="equipo-adder" class="item-adder" style="display:none;">
+                    <select id="select-equipo" class="form-control">
+                        <option value="">-- Seleccione un equipo --</option>
+                        <?php foreach($equipos as $equipo): ?>
+                            <option value="<?php echo $equipo['idEquipo']; ?>" data-nombre="<?php echo htmlspecialchars($equipo['NombreEquipo']); ?>"><?php echo htmlspecialchars($equipo['NombreEquipo']); ?> - <?php echo htmlspecialchars($equipo['etiqueta_inventario']); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <div class="form-action-adder">
+                        <button type="button" id="add-equipo-btn" class="btn btn-primary">Añadir</button>
+                    </div>
+                </div>
+                <div id="toner-adder" class="item-adder" style="display:none;">
+                    <select id="select-toner" class="form-control">
+                        <option value="">-- Seleccione un tóner --</option>
+                        <?php foreach($toners as $toner): ?>
+                            <option value="<?php echo $toner['idToner']; ?>" data-nombre="<?php echo htmlspecialchars($toner['modeloToner']); ?>"><?php echo htmlspecialchars($toner['modeloToner']); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <div class="form-action-adder">
+                        <button type="button" id="add-toner-btn" class="btn btn-primary">Añadir</button>
+                    </div>
+                </div>
             </div>
-            <div id="equipo-adder" class="item-adder" style="display:none;">
-                <select id="select-equipo" class="form-control">
-                    <option value="">-- Seleccione un equipo --</option>
-                    <?php foreach($equipos as $equipo): ?>
-                        <option value="<?php echo $equipo['idEquipo']; ?>" data-nombre="<?php echo htmlspecialchars($equipo['NombreEquipo']); ?>"><?php echo htmlspecialchars($equipo['NombreEquipo']); ?> - <?php echo htmlspecialchars($equipo['etiqueta_inventario']); ?></option>
-                    <?php endforeach; ?>
-                </select>
-                <button type="button" id="add-equipo-btn" class="btn btn-primary">Añadir</button>
-            </div>
-            <div id="toner-adder" class="item-adder" style="display:none;">
-                <select id="select-toner" class="form-control">
-                    <option value="">-- Seleccione un tóner --</option>
-                     <?php foreach($toners as $toner): ?>
-                        <option value="<?php echo $toner['idToner']; ?>" data-nombre="<?php echo htmlspecialchars($toner['modeloToner']); ?>"><?php echo htmlspecialchars($toner['modeloToner']); ?></option>
-                    <?php endforeach; ?>
-                </select>
-                <button type="button" id="add-toner-btn" class="btn btn-primary">Añadir</button>
-            </div>
-        </div>
 
-        <!-- ===== LISTA DE ITEMS PARA LA SALIDA ===== -->
-        <h2>Items en esta Salida</h2>
-        <table class="table">
-            <thead><tr><th>Tipo</th><th>Descripción</th><th>Cantidad</th><th>Acción</th></tr></thead>
-            <tbody id="lista-salida-body">
-                <!-- Filas añadidas dinámicamente -->
-            </tbody>
-        </table>
+            <!--------- LISTA DE ITEMS PARA LA SALIDA ------>
+            <h2>Items en esta Salida</h2>
+            <div class="card-contenido">
+                <div class="table-container">
+                    <table class="table">
+                        <thead><tr><th>Tipo</th><th>Descripción</th><th>Cantidad</th><th>Acción</th></tr></thead>
+                        <tbody id="lista-salida-body">
+                            <!-- Filas añadidas dinámicamente -->
+                        </tbody>
+                    </table>
 
-        <div class="form-actions">
-            <button type="submit" class="btn btn-success">Guardar Salida</button>
-            <!-- El botón de PDF se manejará con JS -->
-        </div>
-    </form>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar Salida</button>
+                        <!-- El botón de PDF se manejará con JS -->
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
 </div>
 
 <script>
@@ -97,8 +111,8 @@ document.addEventListener('DOMContentLoaded', function() {
             row.innerHTML = `
                 <td>${type.charAt(0).toUpperCase() + type.slice(1)}</td>
                 <td>${nombre}</td>
-                <td><input type="number" class="cantidad-input form-control" name="items[${type}-${id}][cantidad]" value="1" min="1" style="width: 80px;"></td>
-                <td><button type="button" class="btn-danger-small btn-remove">Quitar</button></td>
+                <td><input type="number" class="cantidad-input form-control" name="items[${type}-${id}][cantidad]" value="1" min="1"></td>
+                <td><button type="button" class="btn-remove">Quitar</button></td>
                 <input type="hidden" name="items[${type}-${id}][tipo]" value="${type}">
                 <input type="hidden" name="items[${type}-${id}][id]" value="${id}">
             `;
@@ -126,4 +140,3 @@ document.addEventListener('DOMContentLoaded', function() {
     // Lógica para el PDF (se puede añadir después, similar al ejemplo anterior)
 });
 </script>
-<style>.item-adder { display: flex; gap: 10px; margin-top: 10px; } .add-panel { margin-bottom: 20px; padding: 15px; border: 1px solid #eee; border-radius: 5px; }</style>
