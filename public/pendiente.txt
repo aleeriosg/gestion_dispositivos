@@ -7,3 +7,6 @@
 7. Que en los cambios de toner se pueda filtrar por modelo de toner. 
 8. Mostrar todas las impresoras con su tipo de toner. 
 9. Hacer pruebas en el sistema.
+10. Arreglar que al añadir un departamento me permita seleccionar la ubicación.
+11. Separar la salida de un dispositivo del registro de cambio de toner.
+
