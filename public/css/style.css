@@ -884,3 +884,63 @@ table{
     font-weight: 500;
 }
 
+/* --- ESTILOS PARA PERSONALIZAR SELECT2 COMO UN INPUT DE BÚSQUEDA --- */
+
+/* Contenedor principal de Select2 */
+.select2-container--default .select2-selection--single {
+    background-color: var(--background-primary);
+    border: 1px solid var(--sidebar);
+    border-radius: 0.5rem;
+    height: auto;
+    padding: 0.8rem;
+    line-height: 1.6;
+    font-family: "Poppins", serif;
+    font-size: 1.3rem;
+}
+
+
+/* El texto de la opción seleccionada */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    padding: 0;
+    line-height: inherit;
+    color: black;
+}
+
+/* El placeholder (texto de ayuda) */
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: black;
+    font-weight: 500;
+    font-size: 1.3rem;
+    font-family: "Poppins", serif;
+
+}
+
+/* La flecha del desplegable (puedes ocultarla si quieres) */
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 100%;
+    top: 0;
+    right: 5px;
+    display: none;
+}
+
+/* El campo de búsqueda que aparece DENTRO del desplegable */
+.select2-search--dropdown .select2-search__field {
+    border: 2px solid var(--sidebar);
+    padding: 0.8rem;
+    border-radius: 4px;
+    background-color: var(--background-primary);
+}
+
+/* Contenedor del desplegable */
+.select2-dropdown {
+    border: 1px solid #aaa;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+    background-color: var(--background-primary);
+    font-size: 1.3rem;
+}
+
+#form-impresora{
+    margin-bottom: 1.5rem;
+}

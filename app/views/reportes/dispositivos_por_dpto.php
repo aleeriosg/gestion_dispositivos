@@ -6,6 +6,16 @@
         <div class="table-container">
 
             <h2>Departamento: <?php echo htmlspecialchars($info_dpto['NombreDpto'] ?? 'N/A'); ?></h2>
+            
+            <br>
+            <div>
+                <a href="<?php echo BASE_URL; ?>reportes/pdf/dispositivos-por-departamento?idDepartamento=<?php echo urlencode($_GET['idDepartamento'] ?? ''); ?>" 
+                    class="btn-dashboard" target="_blank">Descargar PDF
+                </a>
+                <br>
+            </div>
+            <br>
+
             <table class="table">
                 <thead><tr><th>Tipo de Equipo</th><th>Nombre (Modelo)</th><th>Etiqueta</th><th>Serial</th></tr></thead>
                 <tbody>

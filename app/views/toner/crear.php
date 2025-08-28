@@ -8,7 +8,7 @@
                 <div class="alert alert-danger"><?php echo $mensaje; ?></div>
             <?php endif; ?>
             
-            <div class="form-group">
+            <div class="form-group" id="form-impresora">  
                 <label for="idEquipo">Seleccionar Impresora</label> 
                 <select id="selectImpresora" name="idEquipo" class="form-control" required>
                     <option value="">-- Elija una impresora --</option>
@@ -54,73 +54,77 @@
     </div>
 </div>
 
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 <script>
-document.addEventListener('DOMContentLoaded', function() {
+$(document).ready(function() {
 
-    // --- 1. SELECCIÓN DE ELEMENTOS DEL DOM (Usando los IDs correctos de tu HTML) ---
-    const selectImpresora = document.getElementById('selectImpresora');
-    const selectToner = document.getElementById('selectToner');
-    const fechaInput = document.getElementById('fechaCambio');
-    const btnPdf = document.getElementById('btn-generar-pdf');
+    // --- SELECCIÓN DE ELEMENTOS ---
+    const $selectImpresora = $('#selectImpresora');
+    const $selectToner =  $('#selectToner'); 
+    const $fechaInput = $('#fechaCambio');
+    const $btnPdf = $('#btn-generar-pdf');
 
-    // --- 2. FUNCIÓN PARA MANEJAR TODOS LOS CAMBIOS ---
-    // Esta función se llamará cada vez que se seleccione una impresora.
-    function manejarCambioDeImpresora() {
-        // Salir si algún elemento no existe para evitar errores
-        if (!selectImpresora || !selectToner || !btnPdf) return;
+    // --- INICIALIZACIÓN DE SELECT2 ---
+    $selectImpresora.select2({
+        placeholder: '-- Busque y seleccione una impresora --',
+        allowClear: true,
+        width: '100%'
+    });
 
-        // Obtener la opción seleccionada
-        const opcionSeleccionada = selectImpresora.options[selectImpresora.selectedIndex];
-        
-        // Si no se ha seleccionado una impresora válida, resetear todo
-        if (!opcionSeleccionada || !opcionSeleccionada.value) {
-            selectToner.value = "";
-            btnPdf.style.display = 'none';
-            btnPdf.href = '#';
-            return;
-        }
 
-        // --- Lógica para auto-seleccionar el tóner ---
-        const idTonerCompatible = opcionSeleccionada.dataset.idToner || '';
-        selectToner.value = idTonerCompatible;
-
-        // --- Lógica para mostrar/ocultar el botón PDF ---
-        const ubicacion = opcionSeleccionada.dataset.ubicacion || '';
-        if (ubicacion.toLowerCase() === 'torre empresarial') {
-            btnPdf.style.display = 'inline-block';
-        } else {
-            btnPdf.style.display = 'none';
-        }
-        
-        // --- Lógica para actualizar la URL del PDF (se llama al final) ---
-        actualizarUrlPdf();
-    }
-
-    // --- 3. FUNCIÓN PARA ACTUALIZAR LA URL DEL PDF ---
-    // Esta se llama cuando cambia la impresora, el tóner o la fecha.
+    // --- FUNCIÓN PARA ACTUALIZAR LA URL DEL PDF ---
     function actualizarUrlPdf() {
-        if (!selectImpresora || !selectToner || !fechaInput || !btnPdf) return;
-
-        const idEquipo = selectImpresora.value;
-        const idToner = selectToner.value;
-        const fecha = fechaInput.value;
+        const idEquipo = $selectImpresora.val();
+        const idToner = $selectToner.val();
+        const fecha = $fechaInput.val();
         
-        if (idEquipo && idToner && fecha && btnPdf.style.display !== 'none') {
+
+        if (idEquipo && idToner && fecha && $btnPdf.is(':visible')) {
             const baseUrl = '<?php echo BASE_URL; ?>';
-            btnPdf.href = `${baseUrl}cambio-toner/generar-pdf?equipo=${idEquipo}&toner=${idToner}&fecha=${fecha}`;
+            
+            $btnPdf.attr('href', `${baseUrl}cambio-toner/generar-pdf?equipo=${idEquipo}&toner=${idToner}&fecha=${fecha}`);
         } else {
-            // Si faltan datos o el botón está oculto, deshabilitar el enlace
-            btnPdf.href = '#';
+            $btnPdf.attr('href', '#');
         }
     }
     
     // --- 4. ASIGNACIÓN DE EVENTOS ---
     
-    // El evento principal que dispara toda la lógica
-    selectImpresora.addEventListener('change', manejarCambioDeImpresora);
+    // Evento principal cuando el valor de Select2 cambia
+    $selectImpresora.on('change', function() {
+        
+        const $opcionSeleccionada = $(this).find('option:selected');
+        
+        
+        if (!$opcionSeleccionada.val()) {
+           
+            $selectToner.val('');
+            $btnPdf.hide();
+            actualizarUrlPdf(); 
+            return;
+        }
+
+        // Lógica para auto-seleccionar el tóner
+        const idTonerCompatible = $opcionSeleccionada.data('id-toner') || '';
+        $selectToner.val(idTonerCompatible);
+
+        // Lógica para mostrar/ocultar el botón PDF
+        const ubicacion = $opcionSeleccionada.data('ubicacion') || '';
+        if (ubicacion.toLowerCase() === 'torre empresarial') {
+            $btnPdf.show(); 
+        } else {
+            $btnPdf.hide(); 
+        }
+        
+        
+        actualizarUrlPdf();
+    });
     
     // Eventos secundarios que solo necesitan actualizar la URL
-    selectToner.addEventListener('change', actualizarUrlPdf);
-    fechaInput.addEventListener('change', actualizarUrlPdf);
+    $selectToner.on('change', actualizarUrlPdf);
+    $fechaInput.on('change', actualizarUrlPdf);
 });
 </script>

@@ -68,11 +68,15 @@
                         </tbody>
                     </table>
 
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-primary">Guardar Salida</button>
-                        <!-- El botón de PDF se manejará con JS -->
-                    </div>
                 </div>
+                
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Guardar Salida</button>
+                
+                <!-- ===== BOTÓN PARA GENERAR PDF DE SALIDA (inicialmente oculto) ===== -->
+                <a href="#" id="btn-generar-pdf-salida" class="btn btn-primary" style="display: none;" target="_blank">Generar Comprobante PDF</a>
+                <a href="<?php echo BASE_URL; ?>dashboard" class="btn btn-secondary">Cancelar</a>
             </div>
         </form>
     </div>
@@ -91,6 +95,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const addEquipoBtn = document.getElementById('add-equipo-btn');
     const addTonerBtn = document.getElementById('add-toner-btn');
     const listaBody = document.getElementById('lista-salida-body');
+    const btnPdf = document.getElementById('btn-generar-pdf-salida');
 
     // Mostrar/ocultar paneles para añadir
     showEquipoBtn.addEventListener('click', () => { equipoAdder.style.display = 'flex'; tonerAdder.style.display = 'none'; });
@@ -98,26 +103,27 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Función para añadir un item a la tabla
     function addItem(type, id, nombre) {
-        // Verificar si el item ya está en la lista
         const existingRow = document.querySelector(`tr[data-id='${type}-${id}']`);
         if (existingRow) {
-            // Si ya existe, incrementar la cantidad
             const cantidadInput = existingRow.querySelector('.cantidad-input');
             cantidadInput.value = parseInt(cantidadInput.value) + 1;
         } else {
-            // Si no existe, crear una nueva fila
             const row = document.createElement('tr');
             row.dataset.id = `${type}-${id}`;
+
+        
             row.innerHTML = `
                 <td>${type.charAt(0).toUpperCase() + type.slice(1)}</td>
                 <td>${nombre}</td>
-                <td><input type="number" class="cantidad-input form-control" name="items[${type}-${id}][cantidad]" value="1" min="1"></td>
-                <td><button type="button" class="btn-remove">Quitar</button></td>
+                <td><input type="number" class="cantidad-input form-control" name="items[${type}-${id}][cantidad]" value="1" min="1" style="width: 80px;"></td>
+                <td><button type="button" class="btn-danger-small btn-remove">Quitar</button></td>
                 <input type="hidden" name="items[${type}-${id}][tipo]" value="${type}">
                 <input type="hidden" name="items[${type}-${id}][id]" value="${id}">
+                <input type="hidden" name="items[${type}-${id}][nombre]" value="${nombre}">
             `;
             listaBody.appendChild(row);
         }
+        actualizarBotonPdf();
     }
 
     addEquipoBtn.addEventListener('click', () => {
@@ -130,13 +136,51 @@ document.addEventListener('DOMContentLoaded', function() {
         if (option.value) addItem('toner', option.value, option.dataset.nombre);
     });
 
-    // Quitar un item de la lista
     listaBody.addEventListener('click', function(e) {
         if (e.target.classList.contains('btn-remove')) {
             e.target.closest('tr').remove();
+            actualizarBotonPdf();
+        }
+    });
+    
+    // Lógica para el PDF
+    dptoSelect.addEventListener('change', actualizarBotonPdf);
+    listaBody.addEventListener('input', function(e) {
+        if (e.target.classList.contains('cantidad-input')) {
+            actualizarBotonPdf();
         }
     });
 
-    // Lógica para el PDF (se puede añadir después, similar al ejemplo anterior)
+    function actualizarBotonPdf() {
+        const dptoOption = dptoSelect.options[dptoSelect.selectedIndex];
+        const ubicacion = dptoOption ? dptoOption.dataset.ubicacion || '' : '';
+
+        
+        if (dptoSelect.value && ubicacion.toLowerCase() === 'torre empresarial' && listaBody.rows.length > 0) {
+            btnPdf.style.display = 'inline-block';
+        } else {
+            btnPdf.style.display = 'none';
+            return; 
+        }
+        
+        const items = [];
+        const dptoNombre = dptoOption.text;
+        const fecha = new Date().toISOString().slice(0, 10);
+
+        for (const row of listaBody.rows) {
+            
+            const tipo = row.querySelector('input[name*="[tipo]"]').value;
+            const nombre = row.querySelector('input[name*="[nombre]"]').value;
+            const cantidad = row.querySelector('.cantidad-input').value;
+            items.push(`items[]=${encodeURIComponent(tipo)}|${encodeURIComponent(nombre)}|${encodeURIComponent(cantidad)}`);
+        }
+        
+        if (items.length > 0) {
+            const baseUrl = '<?php echo BASE_URL; ?>';
+            btnPdf.href = `${baseUrl}movimientos/generar-pdf-salida?dptoNombre=${encodeURIComponent(dptoNombre)}&fecha=${fecha}&${items.join('&')}`;
+        } else {
+            btnPdf.href = '#';
+        }
+    }
 });
 </script>
