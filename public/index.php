@@ -88,9 +88,36 @@ switch ($route) {
     case 'tipos-equipo':
         $tipoEquipoController->index();
     break;
+    
 
     case 'reportes':
-        if (isset($url_parts[1])) {
+        // Primero, verificamos si es una petición para un PDF.
+        if (isset($url_parts[1]) && $url_parts[1] === 'pdf') {
+            
+            // Verificamos que exista la tercera parte (el nombre del reporte)
+            if (isset($url_parts[2])) {
+                switch ($url_parts[2]) {
+                    case 'toner-por-fecha':
+                        $reporteController->pdfTonerPorFecha();
+                        break;
+                    case 'historial-impresora':
+                        $reporteController->pdfHistorialPorImpresora();
+                        break;
+                    case 'dispositivos-por-departamento':
+                        $reporteController->pdfDispositivosPorDepartamento();
+                        break;
+                    default:
+                        $paginasController->error404();
+                        break;
+                }
+            } else {
+                $paginasController->error404();
+            }
+    
+        } 
+        // Si NO es para un PDF, entonces es para una vista HTML.
+        elseif (isset($url_parts[1])) {
+            
             switch ($url_parts[1]) {
                 case 'toner-por-fecha':
                     $reporteController->tonerPorFecha();
@@ -105,11 +132,12 @@ switch ($route) {
                     $paginasController->error404();
                     break;
             }
-        } else {
-            // Si la URL es solo /reportes, muestra la página principal de reportes
+    
+        } 
+        else {
             $reporteController->index();
         }
-        break;
+    break;
 
         
     case 'toners':
@@ -126,9 +154,9 @@ switch ($route) {
                     $movimientoController->guardarSalida();
                     break;
                 // Aquí iría la ruta para el PDF
-                // case 'generar-pdf-salida':
-                //     $movimientoController->generarPdfSalida();
-                //     break;
+                case 'generar-pdf-salida':
+                    $movimientoController->generarPdfSalida();
+                    break;
             }
         }
         break;

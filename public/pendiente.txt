@@ -1,5 +1,5 @@
 1. Que el select de toner en el formulario de añadir equipo solo aparezca si el tipo de dispositivo es una impresora. (HECHO)
-2. Que me permita hacer reportes por impresora, fecha, departamento
+2. Que me permita hacer reportes por impresora, fecha, departamento (HECHO)
 3. Que se muestre la vista para registrar un nuevo departamento. (HECHO)
 4. Crear la vista para que se puedan añadir tipos de dispositivos. (HECHO)
 5. Que en el formulario de cambio de toner permita generar el pdf de salida del toner. (HECHO)
@@ -8,5 +8,15 @@
 8. Mostrar todas las impresoras con su tipo de toner. 
 9. Hacer pruebas en el sistema.
 10. Arreglar que al añadir un departamento me permita seleccionar la ubicación. (HECHO)
-11. Separar la salida de un dispositivo del registro de cambio de toner.
-
+11. Separar la salida de un dispositivo del registro de cambio de toner. (HECHO)
+12. Que permita generar los reportes en pdf.
+13. Validar los campos.
+14. Permitir que se pueda editar o eliminar un departamento, para que no exista duplicidad.
+15. Permitir que se pueda eliminar un modelo de toner.
+16. Permitir que se pueda eliminar un dispositivo.
+17. Hacer que sea responsive.
+18. Arreglar la dirección del botón reportes de la página de inicio.
+19. Que se mustre fecha de añadido en la página de gestion de dispositivos
+20. Que permita eliminar o deshabilitar un dispositivo para que no se puedan hacer cambios o movimientos con él.
+21. Que se pueda buscar por departamento en los cambios de toner, y que se listen 
+todas la impresoras 

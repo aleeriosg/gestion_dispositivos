@@ -1,6 +1,7 @@
         <!-- Fin del contenido principal -->
     </main>
 
+
     <script>
         // Script para el menú hamburguesa
         const mobileMenu = document.getElementById('mobile-menu');

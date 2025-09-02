@@ -59,7 +59,7 @@
                     <p class="card-description">Crea reportes personalizados sobre mantenimientos, cambios de tóner y más.</p>
                 </div>
                 <div class="card-footer">
-                    <a href="reportes.html" class="btn btn-dashboard">Ver Reportes</a>
+                    <a href="<?php echo BASE_URL; ?>reportes" class="btn btn-dashboard">Ver Reportes</a>
                 </div>
             </div>
             

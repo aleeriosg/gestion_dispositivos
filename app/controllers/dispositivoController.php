@@ -310,22 +310,39 @@ public function cambioTonerCrear() {
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $idEquipo = filter_input(INPUT_POST, 'idEquipo', FILTER_VALIDATE_INT);
-        $idToner = filter_input(INPUT_POST, 'idToner', FILTER_VALIDATE_INT);
+        // Ahora admitimos múltiples tóners
+        $idTonerArr = $_POST['idToner'] ?? [];
+        $cantidadArr = $_POST['cantidad'] ?? [];
         $fechaCambio = $_POST['fechaCambio'] ?? date('Y-m-d'); // Fecha actual por defecto
 
-        if ($idEquipo && $idToner && $fechaCambio) {
-            $stmt = $db->prepare("INSERT INTO cambiostoner (fechaCambio, idEquipo, idToner) VALUES (?, ?, ?)");
-            $stmt->bind_param("sii", $fechaCambio, $idEquipo, $idToner);
+        // Validaciones básicas
+        if (!$idEquipo || empty($idTonerArr) || !$fechaCambio) {
+            $mensaje = "Todos los campos son obligatorios.";
+        } else {
+            // Insertar cabecera en cambiostoner (sin idToner en cabecera)
+            $stmt = $db->prepare("INSERT INTO cambiostoner (fechaCambio, idEquipo) VALUES (?, ?)");
+            $stmt->bind_param("si", $fechaCambio, $idEquipo);
+            if (!$stmt->execute()) {
+                $mensaje = "Error al guardar el registro (cabecera).";
+            } else {
+                $idCambio = $stmt->insert_id;
+                $stmt->close();
 
-            if ($stmt->execute()) {
+                // Insertar detalles
+                $detalleStmt = $db->prepare("INSERT INTO cambiostoner_detalle (idCambio, idToner, cantidad) VALUES (?, ?, ?)");
+                foreach ($idTonerArr as $index => $idT) {
+                    $idT = intval($idT);
+                    $cant = isset($cantidadArr[$index]) ? intval($cantidadArr[$index]) : 1;
+                    if ($idT > 0 && $cant > 0) {
+                        $detalleStmt->bind_param("iii", $idCambio, $idT, $cant);
+                        $detalleStmt->execute();
+                    }
+                }
+                $detalleStmt->close();
+
                 header('Location: ' . BASE_URL . 'cambio-toner');
                 exit;
-            } else {
-                $mensaje = "Error al guardar el registro.";
             }
-            $stmt->close();
-        } else {
-            $mensaje = "Todos los campos son obligatorios.";
         }
     }
     
@@ -362,33 +379,57 @@ public function generarPdfCambioToner() {
     
     // Obtener datos de la URL
     $idEquipo = filter_input(INPUT_GET, 'equipo', FILTER_VALIDATE_INT);
-    $idToner = filter_input(INPUT_GET, 'toner', FILTER_VALIDATE_INT);
+    $idToner = filter_input(INPUT_GET, 'toner', FILTER_VALIDATE_INT); // kept for backwards compatibility
     $fecha = $_GET['fecha'] ?? date('Y-m-d');
-
-    if (!$idEquipo || !$idToner) {
+    if (!$idEquipo) {
         die("Error: Faltan datos para generar el PDF.");
     }
 
-    // Obtener los nombres desde la base de datos
+    // Obtener los nombres y los tóners desde la base de datos
     $db = conectarDB();
-    $query = "SELECT e.NombreEquipo, d.NombreDpto, t.modeloToner
-              FROM equipos e
-              JOIN departamentos d ON e.idDepartamento = d.idDpto
-              JOIN toner t ON t.idToner = ?
-              WHERE e.idEquipo = ?";
-    $stmt = $db->prepare($query);
-    $stmt->bind_param("ii", $idToner, $idEquipo);
+    $queryEquipo = "SELECT e.NombreEquipo, d.NombreDpto FROM equipos e JOIN departamentos d ON e.idDepartamento = d.idDpto WHERE e.idEquipo = ?";
+    $stmt = $db->prepare($queryEquipo);
+    $stmt->bind_param("i", $idEquipo);
     $stmt->execute();
     $resultado = $stmt->get_result()->fetch_assoc();
-    $db->close();
-    
+    $stmt->close();
+
     if (!$resultado) {
-        die("Error: No se encontraron los datos del equipo o tóner.");
+        $db->close();
+        die("Error: No se encontraron los datos del equipo.");
     }
 
     $nombreEquipo = $resultado['NombreEquipo'];
     $nombreDpto = $resultado['NombreDpto'];
-    $modeloToner = $resultado['modeloToner'];
+
+    // Obtener detalles: si se pasó 'toner' por compatibilidad, mantener compatibilidad
+    $tonersParaPdf = [];
+    if ($idToner) {
+        $tstmt = $db->prepare("SELECT modeloToner FROM toner WHERE idToner = ?");
+        $tstmt->bind_param("i", $idToner);
+        $tstmt->execute();
+        $r = $tstmt->get_result()->fetch_assoc();
+        if ($r) $tonersParaPdf[] = ['modeloToner' => $r['modeloToner'], 'cantidad' => 1];
+        $tstmt->close();
+    } else {
+        // Intentar leer idCambio si se envía
+        $idCambio = filter_input(INPUT_GET, 'idCambio', FILTER_VALIDATE_INT);
+        if ($idCambio) {
+            $dstmt = $db->prepare("SELECT t.modeloToner, d.cantidad FROM cambiostoner_detalle d JOIN toner t ON d.idToner = t.idToner WHERE d.idCambio = ?");
+            $dstmt->bind_param("i", $idCambio);
+            $dstmt->execute();
+            $res = $dstmt->get_result();
+            while ($row = $res->fetch_assoc()) {
+                $tonersParaPdf[] = ['modeloToner' => $row['modeloToner'], 'cantidad' => $row['cantidad']];
+            }
+            $dstmt->close();
+        }
+    }
+    $db->close();
+
+    if (empty($tonersParaPdf)) {
+        die("Error: No hay tóners para generar el PDF.");
+    }
 
     // --- CREACIÓN DEL PDF CON FPDF ---
     $pdf = new FPDF('P', 'mm', 'Letter');
@@ -410,14 +451,16 @@ public function generarPdfCambioToner() {
     $pdf->MultiCell(0, 7, utf8_decode($texto));
     $pdf->Ln(30);
     
-    // Tabla con el consumible
+    // Tabla con los consumibles
     $pdf->SetFont('Arial', 'B', 12);
     $pdf->Cell(40, 10, 'Cantidad', 1, 0, 'C');
     $pdf->Cell(150, 10, 'Modelo del Consumible', 1, 1, 'C');
     
     $pdf->SetFont('Arial', '', 12);
-    $pdf->Cell(40, 10, '1', 1, 0, 'C');
-    $pdf->Cell(150, 10, utf8_decode($modeloToner), 1, 1, 'C');
+    foreach ($tonersParaPdf as $item) {
+        $pdf->Cell(40, 10, utf8_decode($item['cantidad']), 1, 0, 'C');
+        $pdf->Cell(150, 10, utf8_decode($item['modeloToner']), 1, 1, 'C');
+    }
     $pdf->Ln(60);
 
     // Firmas
